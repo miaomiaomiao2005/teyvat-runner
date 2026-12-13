@@ -477,6 +477,7 @@
         box-shadow: 0 20px 44px rgba(15,45,65,.4);
       }
       .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6.5px 0; font-size: 15px; font-weight: 700; color: #54666f; }
+      .result-row[hidden] { display: none !important; }
       .result-row + .result-row { border-top: 1px dashed rgba(190,155,80,.4); }
       .result-row b { font-size: 24px; color: #22333d; font-variant-numeric: tabular-nums; }
       .result-row b small { font-size: 13px; color: #97742c; margin-left: 3px; }
@@ -948,6 +949,7 @@
       html[lang="ko"] .guide-item { flex: 1 1 44px; min-width: 0; padding: 4px 1px; }
       html[lang="ko"] .guide-name { font-size: 10px; white-space: normal; line-height: 1.25; }
       html[lang="ko"] .guide-act { font-size: 9.5px; white-space: normal; line-height: 1.25; }
+      html[lang="ja"] .guide-act { font-size: 9.5px; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
       html[lang="ko"] .howto-item { font-size: 10.5px; padding: 3px 7px; }
       html[lang="ko"] .char-card .c-help { font-size: 10.5px; word-break: keep-all; }
       html[lang="ko"] .char-card .c-title { font-size: 10.5px; }
@@ -1131,302 +1133,6 @@
         padding-bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 46px);
       }
       @media (max-height: 700px) { #voice-slot { min-height: 84px; } }
-
-      /* ===== UI polish pass: one capsule language, edge-docked prompts,
-         calm press states. Style/layout only -- no gameplay changes.
-         Gutter is 12px everywhere; HUD capsules share one height;
-         collection prompts live in the top strip, the jetpack countdown
-         at the very bottom, the Doctor warning on the left edge. ===== */
-
-      /* --- HUD capsules: same height, padding, radius, baseline --- */
-      #hud { padding: calc(env(safe-area-inset-top, 0px) + 14px) 12px 0; gap: 8px; }
-      .hud-col { gap: 7px; }
-      .hud-box {
-        height: 56px; min-width: 96px; padding: 6px 14px; border-radius: 18px;
-        display: flex; flex-direction: column; justify-content: center; gap: 1px;
-      }
-      .hud-label { font-size: 10.5px; line-height: 1.15; letter-spacing: .18em; white-space: nowrap; }
-      .hud-value {
-        font-size: 21px; line-height: 1.08; display: flex; align-items: baseline; gap: 3px;
-        font-variant-numeric: tabular-nums lining-nums;
-      }
-      .hud-value small { margin-left: 0; }
-      #hud-mora .hud-value { align-items: center; gap: 6px; }
-      #hud-mora .hud-value svg { flex: none; width: 19px; height: 19px; display: block; }
-      .icon-btn { width: 44px; height: 44px; }
-      .hud-btns { gap: 7px; }
-      .status-pill {
-        min-height: 28px; padding: 5px 11px; font-size: 12px; line-height: 1.2;
-        max-width: 46vw;
-      }
-      .status-pill svg { flex: none; display: block; }
-      #boost-pill {
-        width: min(188px, 48vw); border-radius: 16px; padding: 7px 11px 8px;
-        border: 1px solid rgba(143,196,238,.8);
-      }
-      .boost-top { font-size: 12.5px; line-height: 1.25; }
-      .boost-track { margin-top: 5px; }
-
-      /* --- top strip: route progress on the right edge below the icon
-         row; combo / goal centred just under the HUD, small and faded --- */
-      #route-progress {
-        top: calc(env(safe-area-inset-top, 0px) + 164px);
-        right: calc(env(safe-area-inset-right, 0px) + 12px);
-        width: min(176px, 46vw); padding: 6px 11px 8px; border-radius: 16px;
-      }
-      #route-label { font-size: 11px; letter-spacing: .24em; text-indent: .24em; line-height: 1.25;
-        text-shadow: 0 1px 4px rgba(20,50,70,.55); }
-      #combo {
-        top: calc(env(safe-area-inset-top, 0px) + 80px);
-        left: 50%; right: auto; max-width: 88vw;
-        transform: translate(-50%, -6px) scale(.94);
-        font-size: 12.5px; line-height: 1.3; padding: 3px 12px;
-      }
-      #combo.show { opacity: .86; transform: translate(-50%, 0) scale(1); }
-      #goal-toast {
-        top: calc(env(safe-area-inset-top, 0px) + 112px);
-        left: 50%; right: auto; max-width: 88vw;
-        transform: translate(-50%, -6px);
-        font-size: 12.5px; line-height: 1.3; padding: 4px 14px;
-      }
-      #goal-toast.show { opacity: .9; transform: translate(-50%, 0); }
-
-      /* --- nation banner: fixed dock under the left HUD stack --- */
-      #region-banner {
-        top: calc(env(safe-area-inset-top, 0px) + 224px);
-        left: calc(env(safe-area-inset-left, 0px) + 12px);
-      }
-      #region-banner .r-name {
-        font-size: clamp(30px, 8vw, 42px); letter-spacing: .26em; line-height: 1.18;
-        text-shadow: 0 2px 14px rgba(20,40,60,.55), 0 0 30px rgba(255,220,140,.45);
-      }
-      #region-banner .r-sub { font-size: 12.5px; letter-spacing: .32em; margin-top: 3px;
-        text-shadow: 0 1px 7px rgba(20,40,60,.6); }
-      #region-banner .r-rule { margin-top: 8px; }
-
-      /* --- buff explainer: same capsule language as the HUD --- */
-      #buff-banner {
-        top: calc(env(safe-area-inset-top, 0px) + 318px);
-        left: calc(env(safe-area-inset-left, 0px) + 12px);
-        max-width: min(320px, 64vw); padding: 9px 14px 10px; border-radius: 18px;
-        border-width: 1px;
-      }
-      #buff-banner.show { opacity: .94; }
-      #buff-banner .bb-title { font-size: clamp(14px, 4vw, 16.5px); line-height: 1.3; }
-      #buff-banner .bb-desc { font-size: 12px; line-height: 1.4; margin-top: 3px; }
-      /* jetpack pickup note: bottom-right, low opacity, above watermark */
-      #buff-banner.theme-jetpack {
-        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 186px);
-        right: calc(env(safe-area-inset-right, 0px) + 12px);
-        max-width: min(300px, 72vw); padding: 7px 16px 8px;
-      }
-
-      /* --- jetpack countdown: very bottom, centred, low opacity --- */
-      #fly-pill {
-        position: absolute; z-index: 31;
-        left: 50%; transform: translateX(-50%);
-        bottom: calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
-        width: min(232px, 60vw); border-radius: 16px; padding: 7px 12px 8px;
-        border: 1px solid rgba(240,201,138,.75);
-        background: rgba(255,240,214,.82);
-        backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-        box-shadow: 0 7px 20px rgba(150,95,30,.24);
-        pointer-events: none;
-        /* return trip waits a beat so the bubble has faded before the
-           countdown eases back down to the bottom strip */
-        transition: transform .3s ease .14s;
-      }
-      #fly-pill.show { display: block; opacity: .84; }
-      /* The voice subtitle bubble docks bottom-left on the same strip:
-         while it is up (in-game dock only), the countdown glides just
-         above it -- measured bubble height + gap -- so neither covers
-         the other, then settles back once the bubble fades. */
-      #stage:has(> #voice-bubble.show:not(.menu-dock):not(.crash-dock)) #fly-pill {
-        transform: translate(-50%, calc(-1 * (var(--voice-h, 86px) + 10px)));
-        transition: transform .26s ease;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #fly-pill,
-        #stage:has(> #voice-bubble.show:not(.menu-dock):not(.crash-dock)) #fly-pill {
-          transition: none;
-        }
-      }
-
-      /* --- Doctor warning: left-edge capsule + edge breath only --- */
-      #danger-pill {
-        left: calc(env(safe-area-inset-left, 0px) + 12px);
-        max-width: min(62vw, 262px); padding: 7px 12px 8px 10px;
-      }
-      #danger-pill.show { opacity: .8; }
-      #danger-text { font-size: 12px; line-height: 1.35; text-shadow: 0 1px 3px rgba(60,8,8,.55); }
-      .danger-icon svg { display: block; }
-      @keyframes dangerBlink { from { opacity: .55; transform: scale(.96); } to { opacity: 1; transform: scale(1.03); } }
-
-      /* --- start / character select --- */
-      .voice-toggle, .lang-btn { min-height: 44px; padding: 9px 15px; white-space: nowrap; }
-      .lang-btn svg { flex: none; display: block; }
-      #lang-panel {
-        top: calc(env(safe-area-inset-top, 0px) + 78px);
-        right: calc(env(safe-area-inset-right, 0px) + 12px);
-        width: 206px; padding: 8px; border-radius: 20px;
-      }
-      .lang-opt { min-height: 44px; padding: 10px 12px; border-radius: 14px; }
-      .game-sub {
-        max-width: 94vw; line-height: 1.4; border-radius: 20px;
-        padding: 5px 16px 5px 19px; text-align: center;
-      }
-      .char-select { align-items: stretch; }
-      .char-card { display: flex; flex-direction: column; }
-      .char-card .c-stage { flex: none; }
-      .char-card .c-body {
-        flex: 1; display: flex; flex-direction: column; align-items: center;
-        padding: 4px 10px 11px;
-      }
-      .char-card .c-title, .char-card .c-quote, .char-card .c-help { max-width: 100%; overflow-wrap: break-word; }
-      .char-card .c-help { margin-top: auto; padding-top: 5px; }
-      .char-card[data-char="sandrone"].selected {
-        box-shadow: 0 20px 42px rgba(15,45,65,.4), 0 0 0 2px rgba(238,194,94,.8), 0 0 22px rgba(238,194,94,.42);
-      }
-      .char-card[data-char="columbina"].selected {
-        box-shadow: 0 20px 42px rgba(15,45,65,.4), 0 0 0 2px rgba(143,196,238,.85), 0 0 22px rgba(140,200,255,.45);
-      }
-      .char-card:active { transform: scale(.985); }
-      .char-card.selected:active { transform: translateY(-5px) scale(1.01); }
-      .select-hint {
-        max-width: 94vw; line-height: 1.45; text-align: center;
-        text-shadow: 0 1px 6px rgba(10,35,55,.6);
-      }
-      .best-line {
-        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-        flex-wrap: wrap; max-width: 94vw; min-height: 32px;
-        padding: 6px 16px; border-radius: 20px; line-height: 1.4; text-align: center;
-      }
-      .guide { align-items: stretch; }
-      .guide-item { display: flex; flex-direction: column; align-items: center; }
-      .guide-act { margin-top: auto; padding-top: 2px; }
-      .howto { max-width: min(540px, 94vw); gap: 6px; }
-      .howto-item { max-width: 94vw; padding: 5px 10px; line-height: 1.35; }
-      .howto-item > span { min-width: 0; }
-      .key { flex: none; }
-
-      /* --- buttons: calm press, no shine sweep, >=44px targets --- */
-      .big-btn {
-        animation: none; min-height: 54px; padding: 13px 52px;
-        background-image: linear-gradient(180deg, #fff6cf, #f2c968 52%, #dda845);
-      }
-      .big-btn:active { transform: scale(.97); filter: brightness(.98); }
-      .ghost-btn { min-height: 48px; padding: 11px 30px; }
-      .ghost-btn:active, .lang-btn:active, .voice-toggle:active { transform: scale(.97); }
-      .icon-btn:active { transform: scale(.94); }
-      .lang-opt:active { transform: scale(.985); }
-      #btn-video-skip { min-height: 44px; padding: 10px 20px; }
-      #btn-video-skip:active { transform: scale(.96); }
-
-      /* --- settlement --- */
-      .over-char { text-shadow: 0 1px 7px rgba(10,35,55,.65); line-height: 1.45; max-width: 92vw; }
-      .new-record {
-        font-size: 15px; letter-spacing: .18em; padding: 7px 22px 7px 25px;
-        box-shadow: 0 7px 20px rgba(238,194,94,.45);
-      }
-      @keyframes recordPop { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-      .result-card { width: min(350px, 90vw); padding: 16px 20px 14px; }
-      .result-row { padding: 7px 0; line-height: 1.35; }
-      .result-row > span { overflow-wrap: break-word; }
-      .result-row b {
-        text-align: right; font-variant-numeric: tabular-nums lining-nums;
-      }
-      .result-row:first-child b { font-size: 32px; line-height: 1.1; }
-      #res-reunion-row {
-        margin: 3px -9px; padding: 7px 9px; border-radius: 13px;
-        background: linear-gradient(180deg, rgba(255,243,196,.75), rgba(247,227,172,.6));
-      }
-      #res-reunion-row > span { color: #8a5f1c; font-weight: 900; }
-      #res-reunion-row b { color: #a8741f; font-size: 26px; }
-      .result-best {
-        margin-top: 10px; padding-top: 9px; text-align: center; line-height: 1.45;
-        border-top: 1px dashed rgba(190,155,80,.4);
-        font-variant-numeric: tabular-nums lining-nums;
-      }
-      .over-btns { gap: 10px; margin-top: 16px; }
-      .over-btns .big-btn, .over-btns .ghost-btn { width: min(280px, 82vw); }
-
-      /* --- reunion: continue is the primary action --- */
-      #reunion-overlay { gap: 12px; }
-      .reunion-title { letter-spacing: .08em; text-indent: .08em; max-width: 94vw; }
-      .reunion-sticker-img { width: min(62vw, 300px); max-height: 34vh; }
-      .reunion-lap, .reunion-reward {
-        display: inline-flex; align-items: center; justify-content: center;
-        min-height: 34px; padding: 7px 16px; line-height: 1.35;
-        max-width: 92vw; text-align: center;
-      }
-      .reunion-btns { gap: 12px; margin-top: 4px; max-width: 94vw; }
-      .reunion-btns .big-btn { min-height: 56px; padding: 13px 42px; font-size: 19px; }
-      .reunion-btns .ghost-btn { min-height: 52px; padding: 12px 26px; font-size: 15.5px; }
-
-      /* --- five languages: no overflow, no truncation --- */
-      html[lang="en"] .hud-label { letter-spacing: .08em; }
-      html[lang="ja"] .hud-label, html[lang="ko"] .hud-label { letter-spacing: .1em; }
-      html[lang="en"] #danger-text { font-size: 11.5px; }
-      html[lang="en"] .reunion-title { font-size: clamp(26px, 7.4vw, 40px); letter-spacing: .02em; text-indent: 0; }
-      html[lang="ja"] .guide-name { font-size: 10.5px; white-space: normal; line-height: 1.25; }
-      html[lang="ja"] .guide-act { font-size: 9.5px; white-space: normal; line-height: 1.25; }
-      html[lang="ja"] .char-card .c-help, html[lang="ko"] .char-card .c-title { overflow-wrap: break-word; }
-      html[lang="en"] .result-row { font-size: 14.5px; }
-      html[lang="en"] .howto-item, html[lang="ja"] .howto-item, html[lang="ko"] .howto-item { text-align: center; }
-
-      @media (max-width: 560px) {
-        .hud-box { height: 52px; min-width: 84px; padding: 5px 11px; border-radius: 16px; }
-        .hud-value { font-size: 19px; }
-        #boost-pill { width: min(176px, 46vw); }
-        #buff-banner { top: calc(env(safe-area-inset-top, 0px) + 310px); max-width: 64vw; }
-        #buff-banner.theme-jetpack { max-width: 74vw; }
-        .voice-toggle, .lang-btn { min-height: 44px; padding: 9px 12px; font-size: 12.5px; }
-        .big-btn { min-height: 52px; padding: 12px 44px; font-size: 18.5px; }
-        .reunion-btns .big-btn { padding: 13px 38px; }
-      }
-
-      /* short screens (e.g. 390x600): compress the menu so the start
-         button and the subtitle slot below it stay on screen */
-      @media (max-height: 700px) {
-        #start-overlay { padding-top: calc(env(safe-area-inset-top, 0px) + 64px); }
-        .game-title { font-size: clamp(30px, 8.6vw, 38px); }
-        .title-rule { display: none; }
-        .game-sub { margin-top: 4px; font-size: 11.5px; padding: 3px 13px 3px 15px; }
-        .route-chips { display: none; }
-        .char-select { margin-top: 7px; }
-        .char-card .c-stage { height: 13.5vh; }
-        .char-card .c-body { padding-bottom: 8px; }
-        .char-card .c-name { font-size: 18px; }
-        .char-card .c-title { font-size: 10.5px; }
-        .char-card .c-quote { display: none; }
-        .char-card .c-help { font-size: 10.5px; line-height: 1.32; }
-        .select-hint { display: none; }
-        .best-line { margin-top: 6px; min-height: 28px; padding: 4px 13px; font-size: 11.5px; }
-        .guide { margin-top: 6px; }
-        .guide-item { padding: 4px 1px; }
-        .guide-item img, .guide-item .g-icon { height: 24px; }
-        .guide-name { font-size: 10px; }
-        .guide-act { font-size: 9px; }
-        .howto { margin-top: 6px; gap: 5px; }
-        .howto-item { font-size: 10.5px; padding: 3px 8px; }
-        .howto-item.tap-tip, .howto-item.how-chaser { display: none; }
-        .start-row { margin-top: 8px; }
-        .big-btn { min-height: 48px; padding: 10px 42px; font-size: 17.5px; }
-        #voice-slot { min-height: 76px; margin-top: 7px; }
-        #buff-banner { top: calc(env(safe-area-inset-top, 0px) + 300px); }
-        .reunion-sticker-img { max-height: 28vh; }
-        #reunion-overlay { gap: 8px; }
-      }
-
-      /* settlement rows honour [hidden] (no reunion row on a normal run) */
-      .result-row[hidden] { display: none; }
-      .howto-item { overflow-wrap: break-word; }
-      html[lang="ja"] .howto-item { font-size: 10.5px; }
-      @media (max-height: 700px) {
-        .char-card .c-stage { height: 12vh; }
-        .howto-item:nth-child(4) { display: none; }
-        #voice-slot { min-height: 68px; }
-      }
     </style>
   </head>
   <body>
@@ -1469,6 +1175,10 @@
             <div class="boost-top"><span id="boost-label">月光加速</span><span id="boost-sub">无敌 · 得分×2</span></div>
             <div class="boost-track"><div id="boost-fill"></div></div>
           </div>
+          <div id="fly-pill">
+            <div class="boost-top"><span data-i18n="jetpack">喷气背包</span><span id="fly-sub" data-i18n="flying">飞行中</span></div>
+            <div class="boost-track"><div id="fly-fill"></div></div>
+          </div>
         </div>
         <div class="hud-box">
           <div class="hud-label" data-i18n="hudDist">距离</div>
@@ -1496,11 +1206,6 @@
       <div id="combo"></div>
       <div id="goal-toast"></div>
       <div id="danger-pill"><span class="danger-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24"><path fill="#ffd9c9" d="M12 2.6 23 21.4H1Z"/><rect x="11" y="9" width="2.1" height="6.4" rx="1" fill="#a82a2a"/><circle cx="12.05" cy="18.4" r="1.25" fill="#a82a2a"/></svg></span><div class="danger-body"><div id="danger-text" data-i18n="danger">博士追上来了！再撞就被抓</div><div class="danger-track"><div id="danger-fill"></div></div></div></div>
-
-      <div id="fly-pill" aria-hidden="true">
-        <div class="boost-top"><span data-i18n="jetpack">喷气背包</span><span id="fly-sub" data-i18n="flying">飞行中</span></div>
-        <div class="boost-track"><div id="fly-fill"></div></div>
-      </div>
 
       <div id="buff-banner" aria-hidden="true"><div class="bb-title" id="buff-banner-title"></div><div class="bb-desc" id="buff-banner-desc"></div></div>
 
@@ -1569,7 +1274,7 @@
           <div class="guide-item"><img data-spr="hilichurl" alt="丘丘人" /><div class="guide-name" data-i18n="gHili">丘丘人</div><div class="guide-act" data-i18n="gLane">←→ 换道</div></div>
           <div class="guide-item"><img data-spr="specter" alt="飘浮灵" /><div class="guide-name" data-i18n="gSpecter">飘浮灵</div><div class="guide-act" data-i18n="gDuck">↓ 蹲下过</div></div>
           <div class="guide-item"><img data-spr="ruin" alt="遗迹守卫" /><div class="guide-name" data-i18n="gRuin">遗迹守卫</div><div class="guide-act" data-i18n="gSlide">↓ 滑铲过</div></div>
-          <div class="guide-item"><img data-spr="barrel" alt="爆爆桶" /><div class="guide-name" data-i18n="gBarrel">爆爆桶</div><div class="guide-act" data-i18n="gJumpLane">↑ 跳 / 换道</div></div>
+          <div class="guide-item"><img data-spr="barrel" alt="爆爆桶" /><div class="guide-name" data-i18n="gBarrel">爆爆桶</div><div class="guide-act" data-i18n="gBarrelAct">碰到就爆炸！跳过/换道</div></div>
           <div class="guide-item">
             <div class="g-icon">
               <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M17 30c-2 4 0 7 4 9 4-2 6-5 4-9Z" fill="#ff9a3c"/><path d="M19 30c-1 2.4.4 4.4 2 5.6 1.6-1.2 3-3.2 2-5.6Z" fill="#ffd97a"/><rect x="8" y="7" width="10" height="23" rx="5" fill="#7fb6d9" stroke="#3d6f92" stroke-width="1.8"/><rect x="24" y="7" width="10" height="23" rx="5" fill="#e8b45a" stroke="#9a6d24" stroke-width="1.8"/><rect x="11" y="3.5" width="4" height="5" rx="2" fill="#3d6f92"/><rect x="27" y="3.5" width="4" height="5" rx="2" fill="#9a6d24"/><path d="M10 16h6M26 16h6" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -1583,7 +1288,7 @@
           <div class="howto-item"><span class="key">↓</span><span data-i18n="howSlide">下滑滑铲</span></div>
           <div class="howto-item" data-i18n="howDeck">顺斜坡跑上高台 · 边缘跳下</div>
           <div class="howto-item tap-tip" data-i18n="howTap">也可以点屏幕：左/右换道 · 中间跳 · 下方滑铲</div>
-          <div class="howto-item how-chaser" data-i18n="howChaser">撞到障碍博士会追上来 · 窗口内再撞就被抓</div>
+          <div class="howto-item" data-i18n="howChaser">撞到障碍博士会追上来 · 窗口内再撞就被抓</div>
         </div>
         <div class="start-row">
           <button class="big-btn" id="btn-start" data-i18n="start">开始游戏</button>
@@ -1628,8 +1333,8 @@
           <div class="reunion-reward" id="reunion-reward"></div>
         </div>
         <div class="reunion-btns">
-          <button class="big-btn" id="btn-reunion-continue" data-i18n="resume">继续跑</button>
           <button class="ghost-btn" id="btn-reunion-claim" data-i18n="reunionClaim">结束领取奖励</button>
+          <button class="big-btn" id="btn-reunion-continue" data-i18n="resume">继续跑</button>
         </div>
       </div>
 
@@ -1661,7 +1366,7 @@
 
       <div id="watermark" aria-hidden="true">那天晴了吗制作
 免责声明：不涉及IP商用
-版本0.4</div>
+版本0.45</div>
     </div>
 
     <script>
@@ -1977,13 +1682,13 @@
             primoPts:"原石 +{0}", magnetGet:"原石磁铁！摩拉自动飞来", flyGet:"喷气背包点火！飞上天啦",
             passBarrel:"跳过爆爆桶 +15", passJump:"跳过去了 +10", passSpecter:"从飘浮灵下面钻过去 +15",
             passSlide:"滑铲钻过 +10", passFly:"飞跃过去 +15",
-            danger:"博士追上来了！再撞就被抓", caughtTitle:"被博士抓住了！", stumble:"踉跄！博士追上来了", howChaser:"撞到障碍博士会追上来 · 窗口内再撞就被抓",
+            danger:"博士追上来了！再撞就被抓", caughtTitle:"被博士抓住了！", explodedTitle:"爆炸了！", gBarrelAct:"碰到就爆炸！跳过/换道", stumble:"踉跄！博士追上来了", howChaser:"撞到障碍博士会追上来 · 窗口内再撞就被抓",
             hintJump:"↑ 跳", hintDuck:"↓ 蹲下", hintLane:"←→ 换道", hintJetpack:"喷气背包 ↑ 飞",
             region3:"须弥", region4:"枫丹", region5:"纳塔", region6:"挪德卡莱",
             regionsub3:"雨 林 巨 树", regionsub4:"水 城 歌 剧 院", regionsub5:"火 山 峡 谷", regionsub6:"霜 月 那 夏",
             jetpack:"喷气背包", flying:"飞行中", bgmOn:"BGM：开", bgmOff:"BGM：关",
             reunion:"你已与对方重逢", reunionLap:"第{0}圈完成 · 即将进入第{1}圈", reunionClaim:"结束领取奖励", resReunion:"重逢奖励", skip:"跳过", loading:"加载中", loadTip:"首次打开需要解码素材，请稍候", loadFail:"部分素材未能解码，已跳过，游戏可继续游玩",
-            wm1:"那天晴了吗制作", wm2:"免责声明：不涉及IP商用", wm3:"版本0.4" },
+            wm1:"那天晴了吗制作", wm2:"免责声明：不涉及IP商用", wm3:"版本0.45" },
           tw: { title:"少偶快跑", subtitle:"選一位主角 · 另一位會來幫忙", badge:"主角",
             char_sandrone:"桑多涅", char_columbina:"哥倫比婭",
             title_sandrone:"「木偶」· 愚人眾第七席", title_columbina:"「月神」· 庫塔爾",
@@ -2025,13 +1730,13 @@
             primoPts:"原石 +{0}", magnetGet:"原石磁鐵！摩拉自動飛來", flyGet:"噴射背包點火！飛上天啦",
             passBarrel:"跳過爆爆桶 +15", passJump:"跳過去了 +10", passSpecter:"從飄浮靈下面鑽過去 +15",
             passSlide:"滑鏟鑽過 +10", passFly:"飛躍過去 +15",
-            danger:"博士追上來了！再撞就被抓", caughtTitle:"被博士抓住了！", stumble:"踉蹌！博士追上來了", howChaser:"撞到障礙博士會追上來 · 窗口內再撞就被抓",
+            danger:"博士追上來了！再撞就被抓", caughtTitle:"被博士抓住了！", explodedTitle:"爆炸了！", gBarrelAct:"碰到就爆炸！跳過/換道", stumble:"踉蹌！博士追上來了", howChaser:"撞到障礙博士會追上來 · 窗口內再撞就被抓",
             hintJump:"↑ 跳", hintDuck:"↓ 蹲下", hintLane:"←→ 換道", hintJetpack:"噴射背包 ↑ 飛",
             region3:"須彌", region4:"楓丹", region5:"納塔", region6:"挪德卡萊",
             regionsub3:"雨 林 巨 樹", regionsub4:"水 城 歌 劇 院", regionsub5:"火 山 峽 谷", regionsub6:"霜 月 那 夏",
             jetpack:"噴射背包", flying:"飛行中", bgmOn:"BGM：開", bgmOff:"BGM：關",
             reunion:"你已與對方重逢", reunionLap:"第{0}圈完成 · 即將進入第{1}圈", reunionClaim:"結束領取獎勵", resReunion:"重逢獎勵", skip:"跳過", loading:"載入中", loadTip:"首次打開需要解碼素材，請稍候", loadFail:"部分素材未能解碼，已跳過，遊戲可繼續遊玩",
-            wm1:"那天晴了嗎製作", wm2:"免責聲明：不涉及IP商用", wm3:"版本0.4" },
+            wm1:"那天晴了嗎製作", wm2:"免責聲明：不涉及IP商用", wm3:"版本0.45" },
           en: { title:"Shaou Dash", subtitle:"Pick your runner · the other will help", badge:"Runner",
             char_sandrone:"Sandrone", char_columbina:"Columbina",
             title_sandrone:"“Marionette” · Fatui Harbinger No. 7", title_columbina:"“Moon Goddess” · Kuutar",
@@ -2073,13 +1778,13 @@
             primoPts:"Primogem +{0}", magnetGet:"Primogem Magnet! Mora flies to you", flyGet:"Jetpack ignited! Up we go",
             passBarrel:"Jumped the barrel +15", passJump:"Jumped it +10", passSpecter:"Ducked under the Specter +15",
             passSlide:"Slid under +10", passFly:"Flew over +15",
-            danger:"The Doctor is right behind you! One more hit and you're caught", caughtTitle:"Caught by the Doctor!", stumble:"Stumble! The Doctor is closing in", howChaser:"Hit an obstacle and the Doctor closes in · hit another and you're caught",
+            danger:"The Doctor is right behind you! One more hit and you're caught", caughtTitle:"Caught by the Doctor!", explodedTitle:"Boom! It exploded!", gBarrelAct:"Explodes on touch! Jump / switch", stumble:"Stumble! The Doctor is closing in", howChaser:"Hit an obstacle and the Doctor closes in · hit another and you're caught",
             hintJump:"↑ Jump", hintDuck:"↓ Duck", hintLane:"←→ Switch", hintJetpack:"Jetpack ↑ Fly",
             region3:"Sumeru", region4:"Fontaine", region5:"Natlan", region6:"Nod-Krai",
             regionsub3:"RAINFOREST", regionsub4:"CITY OF WATERS", regionsub5:"VOLCANO & CANYONS", regionsub6:"FROSTMOON NASHA",
             jetpack:"Jetpack", flying:"Flying", bgmOn:"BGM: On", bgmOff:"BGM: Off",
             reunion:"You've found each other again", reunionLap:"Lap {0} complete · Lap {1} up next", reunionClaim:"Finish & Claim Reward", resReunion:"Reunion Reward", skip:"Skip", loading:"Loading", loadTip:"Decoding assets for the first open, one moment", loadFail:"Some assets could not be decoded and were skipped; the game still runs",
-            wm1:"Made by NaTianQingLeMa", wm2:"Disclaimer: No IP commercial use", wm3:"Version 0.4" },
+            wm1:"Made by NaTianQingLeMa", wm2:"Disclaimer: No IP commercial use", wm3:"Version 0.45" },
           ja: { title:"少偶ダッシュ", subtitle:"主役を選ぼう · もう一人が助けに来る", badge:"主役",
             char_sandrone:"サンドローネ", char_columbina:"コロンビーナ",
             title_sandrone:"「傀儡」· ファデュイ執行官第七席", title_columbina:"「月の女神」· クータル",
@@ -2121,13 +1826,13 @@
             primoPts:"原石 +{0}", magnetGet:"原石マグネット！モラが飛んでくる", flyGet:"ジェットパック点火！空へ飛ぼう",
             passBarrel:"爆発樽を跳んだ +15", passJump:"跳び越えた +10", passSpecter:"スペクターの下をくぐった +15",
             passSlide:"スライディングで通過 +10", passFly:"飛び越えた +15",
-            danger:"博士がすぐ後ろに！もう一度ぶつかると捕まる", caughtTitle:"博士に捕まった！", stumble:"よろけた！博士が迫ってくる", howChaser:"障害物にぶつかると博士が迫る · その間にもう一度ぶつかると捕まる",
+            danger:"博士がすぐ後ろに！もう一度ぶつかると捕まる", caughtTitle:"博士に捕まった！", explodedTitle:"爆発した！", gBarrelAct:"触れると爆発！ジャンプ/レーン変更", stumble:"よろけた！博士が迫ってくる", howChaser:"障害物にぶつかると博士が迫る · その間にもう一度ぶつかると捕まる",
             hintJump:"↑ ジャンプ", hintDuck:"↓ しゃがむ", hintLane:"←→ 変更", hintJetpack:"ジェットパック ↑ 飛ぶ",
             region3:"スメール", region4:"フォンテーヌ", region5:"ナタ", region6:"ナド・クライ",
             regionsub3:"雨 林 と 巨 木", regionsub4:"水 の 都", regionsub5:"火 山 と 峡 谷", regionsub6:"霜 月 の ナ シ ャ",
             jetpack:"ジェットパック", flying:"飛行中", bgmOn:"BGM：ON", bgmOff:"BGM：OFF",
             reunion:"彼女と再会できました", reunionLap:"{0}周目クリア · 次は{1}周目へ", reunionClaim:"報酬を受け取って終了", resReunion:"再会ボーナス", skip:"スキップ", loading:"読み込み中", loadTip:"初回は素材を読み込んでいます。少々お待ちください", loadFail:"一部の素材を読み込めなかったためスキップしました。ゲームは続行できます",
-            wm1:"那天晴了吗制作", wm2:"免責事項：IPの商用利用ではありません", wm3:"バージョン0.4" },
+            wm1:"那天晴了吗制作", wm2:"免責事項：IPの商用利用ではありません", wm3:"バージョン0.45" },
           ko: { title:"소우 대시", subtitle:"주인공을 골라요 · 다른 한 명이 도와주러 와요", badge:"주인공",
             char_sandrone:"산드로네", char_columbina:"콜롬비나",
             title_sandrone:"「꼭두각시」· 우인단 집행관 7위", title_columbina:"「달의 여신」· 쿠타르",
@@ -2170,11 +1875,11 @@
             primoPts:"원석 +{0}", magnetGet:"원석 자석! 모라가 날아와요", flyGet:"제트팩 점화! 하늘을 날아요",
             passBarrel:"폭발 통을 뛰어넘었어요 +15", passJump:"뛰어넘었어요 +10", passSpecter:"표류령 아래로 통과 +15",
             passSlide:"슬라이딩으로 통과 +10", passFly:"날아서 넘었어요 +15",
-            danger:"박사가 바로 뒤에 있어요! 또 부딪히면 잡혀요", caughtTitle:"박사에게 잡혔어요!", stumble:"비틀거렸어요! 박사가 다가와요", howChaser:"장애물에 부딪히면 박사가 다가와요 · 그 안에 또 부딪히면 잡혀요",
+            danger:"박사가 바로 뒤에 있어요! 또 부딪히면 잡혀요", caughtTitle:"박사에게 잡혔어요!", explodedTitle:"폭발했어요!", gBarrelAct:"닿으면 폭발! 점프/레인 변경", stumble:"비틀거렸어요! 박사가 다가와요", howChaser:"장애물에 부딪히면 박사가 다가와요 · 그 안에 또 부딪히면 잡혀요",
             hintJump:"↑ 점프", hintDuck:"↓ 숙이기", hintLane:"←→ 변경", hintJetpack:"제트팩 ↑ 날기",
             jetpack:"제트팩", flying:"비행 중", bgmOn:"BGM: 켜짐", bgmOff:"BGM: 꺼짐",
             reunion:"그녀와 다시 만났어요", reunionLap:"{0}바퀴 완료 · 곧 {1}바퀴 시작", reunionClaim:"종료하고 보상 받기", resReunion:"재회 보상", skip:"건너뛰기", loading:"로딩 중", loadTip:"처음 열 때 소재를 불러오는 중이에요. 잠시만 기다려 주세요", loadFail:"일부 소재를 불러오지 못해 건너뛰었어요. 게임은 계속할 수 있어요",
-            wm1:"那天晴了吗 제작", wm2:"면책 조항: IP 상업적 이용 아님", wm3:"버전 0.4" }
+            wm1:"那天晴了吗 제작", wm2:"면책 조항: IP 상업적 이용 아님", wm3:"버전 0.45" }
         };
         var lang = "zh";
         try { var savedLang = localStorage.getItem("teyvat-runner-lang"); if (I18N[savedLang]) lang = savedLang; } catch (e) {}
@@ -2685,16 +2390,11 @@
           bubble.querySelector(".voice-card").style.borderColor =
             charId === "sandrone" ? "#eec25e" : "#8fc4ee";
           bubble.classList.remove("done");
-          /* Measure the finished subtitle height up front (same frame,
-             before paint) so the jetpack countdown can glide exactly
-             clear of the bubble while both are on the bottom strip. */
-          var textEl = document.getElementById("voice-text");
-          var full = voiceText(charId, key), shown = 0;
-          textEl.textContent = full;
-          stage.style.setProperty("--voice-h", bubble.offsetHeight + "px");
-          textEl.textContent = "";
           bubble.classList.add("show");
           /* typewriter subtitle */
+          var textEl = document.getElementById("voice-text");
+          var full = voiceText(charId, key), shown = 0;
+          textEl.textContent = "";
           if (typeTimer) clearInterval(typeTimer);
           typeTimer = setInterval(function () {
             shown += 1;
@@ -3254,7 +2954,7 @@
               ["slime", "slime", "barrel"], ["barrel", "slime", "barrel"],
               ["specter", "specter", "ruin"], ["ruin", "specter", "specter"],
               ["hilichurl", "hilichurl", "slime"], ["hilichurl", "specter", "hilichurl"],
-              ["slime", "specter", "barrel"], ["barrel", "ruin", "slime"]
+              ["slime", "specter", "slime"], ["barrel", "ruin", "slime"]
             ];
             var wall = walls[Math.floor(rng() * walls.length)];
             if (dist < 320) wall = wall.map(function (k) { return k === "ruin" ? "specter" : k; });
@@ -3278,7 +2978,12 @@
               if (k1 === "ruin" && k2 === "ruin") k2 = "specter"; /* one big guard per combo */
               pushObstacle(k1, lanes[0], SPAWN_Z);
               pushObstacle(k2, lanes[1], SPAWN_Z + zOff);
-              if (rng() < 0.5) pushObstacle(obstacleKindFor(dist, false), lanes[2], SPAWN_Z + zOff);
+              if (rng() < 0.5) {
+                var k3 = obstacleKindFor(dist, false);
+                /* never barrel+specter in the same row (slide-into-barrel trap) */
+                if ((k2 === "specter" && k3 === "barrel") || (k2 === "barrel" && k3 === "specter")) k3 = "slime";
+                pushObstacle(k3, lanes[2], SPAWN_Z + zOff);
+              }
               kinds = [k1, k2]; usedLanes = [lanes[0], lanes[1]];
             } else if (comboType === 1) {
               /* jump row, then slide row (free lanes differ) */
@@ -3313,604 +3018,63 @@
             kinds.map(function (k, ki) { return { kind: k, lane: usedLanes[ki] }; }));
           return 0;
         }
-
-        /* ================= A formation system (all seven nations) =================
-           Data-driven formation library from the design doc section 2,
-           expanded from the Mondstadt sample to the full 2450m lap.
-           Lap 1 Mondstadt keeps the approved sample parameters exactly
-           (F1 54/72, F2 96/120, F6 148/172, F5 194-254, F8 260-350,
-           partner sticker ~302m). Every other nation is generated from
-           its rhythm template: F3 slide wall, F4 guard gate and F7 deck
-           choice are live. Each nation has two breather buff slots
-           (+150m / +320m, Nod-Krai keeps only the first plus a long F8
-           run-in to the reunion); buff/jetpack/magnet events only ever
-           spawn inside those slots, so a 40m+ breather always precedes
-           them. Lap 2 adds mirrored variants and F2->F3 double rows,
-           lap 3 tightens spacing; spacing never compresses past the
-           reaction-time floor. All positions are display metres
-           (world units = m / 0.85). */
-        var SAMPLE_END_M = 350;
-        var SAMPLE_BUFF_AT_M = 302; /* partner sticker inside the F8 breather */
-        var LAP_M = 2450;
-        var LAP_PARAMS = [null,
-          { minGap: 22, maxGap: 30, react: 0.9 },
-          { minGap: 18, maxGap: 24, react: 0.75 },
-          { minGap: 15, maxGap: 20, react: 0.65 }];
-        function lapParams(lap) { return LAP_PARAMS[Math.min(Math.max(lap, 1), 3)]; }
-        function speedMpsAt(atM) {
-          /* mirrors the run speed curve incl. its cap: world speed * 0.85 */
-          return Math.min(15.5 + (atM / 0.85) * 0.0145, 38) * 0.85;
-        }
-        function anchorReqAt(atM, lap) {
-          var p = lapParams(lap);
-          return Math.max(p.minGap, p.react * speedMpsAt(atM));
-        }
-        function rowClearAt(atM, lap) {
-          var mps = speedMpsAt(atM);
-          if (lap <= 1) return Math.max(15, 0.55 * mps);
-          if (lap === 2) return Math.max(13, 0.48 * mps);
-          return Math.max(12, 0.42 * mps);
-        }
-        function f1Gap(lap) { return lap <= 1 ? 18 : lap === 2 ? 22 : 24; }
-        var F5_ROW = 12, F7_DECK_LEN = 36;
-        function formationSpan(form, atM, lap) {
-          if (form === "F1") return f1Gap(lap);
-          if (form === "F5" || form === "F5m") return F5_ROW * 2;
-          if (form === "F7") return F7_DECK_LEN;
-          if (form === "F2F3") return anchorReqAt(atM, lap);
-          return 0;
-        }
-        /* Nation rhythm templates (design doc 2.4). Segment A runs from
-           +40m to the first breather slot, segment B from after that
-           slot to the end breather; overflow formations are dropped,
-           must-include formations sit early enough to always fit. */
-        var NATION_TEMPLATES = [
-          { must: ["F2", "F5"], a: ["F1", "F2", "F6", "F3"], b: ["F5", "F7", "F3", "F6", "F2"] },
-          { must: ["F5", "F7"], a: ["F5", "F2", "F6", "F3"], b: ["F7", "F6", "F2", "F3", "F5"] },
-          { must: ["F3"], a: ["F3", "F2", "F6", "F3"], b: ["F2", "F3", "F6", "F2", "F3"] },
-          { must: ["F4", "F7", "F5"], a: ["F4", "F5m", "F6", "F3"], b: ["F7", "F4", "F3", "F2"] },
-          { must: ["F6", "F7", "F3"], a: ["F6", "F6L", "F3", "F2"], b: ["F7", "F6", "F3", "F2"] },
-          { must: ["F4", "F5"], dense: true, a: ["F4", "F5", "F4", "F3"], b: ["F4", "F5", "F3", "F4", "F2"] },
-          { must: ["F7"], a: ["F4", "F5", "F6", "F2"], b: ["F7", "F3", "F2", "F4"] }
-        ];
-        var FORMATIONS = {
-          WARM: { span: 40, cells: [], mora: [
-            { d: 18, lane: -1 }, { d: 22, lane: -1 }, { d: 26, lane: -1 }, { d: 30, lane: -1 } ] },
-          F1: { span: 36, cells: [
-              { d: 0, kind: "slime", lane: -1 }, { d: 18, kind: "slime", lane: -1 } ],
-            mora: [ { d: 6, lane: -1 }, { d: 9, lane: -1 }, { d: 24, lane: -1 }, { d: 27, lane: -1 } ] },
-          F2: { span: 12, cells: [
-              { d: 0, kind: "slime", lane: -1 }, { d: 0, kind: "slime", lane: 0 },
-              { d: 0, kind: "slime", lane: 1 } ],
-            mora: [ { d: 6, lane: 0 }, { d: 9, lane: 0 } ] },
-          F3: { span: 12, cells: [
-              { d: 0, kind: "specter", lane: -1 }, { d: 0, kind: "specter", lane: 0 },
-              { d: 0, kind: "specter", lane: 1 } ], mora: [ { d: 6, lane: 0 }, { d: 9, lane: 0 } ] },
-          F4: { span: 12, cells: [
-              { d: 0, kind: "slime", lane: -1 }, { d: 0, kind: "ruin", lane: 0 },
-              { d: 0, kind: "slime", lane: 1 } ], mora: [ { d: 8, lane: 0 }, { d: 11, lane: 0 } ] },
-          F5: { span: 64, cells: [
-              { d: 0, kind: "hilichurl", lane: -1 }, { d: 12, kind: "hilichurl", lane: 0 },
-              { d: 24, kind: "hilichurl", lane: 1 } ],
-            mora: [ { d: -4, lane: 1 }, { d: 8, lane: 1 }, { d: 20, lane: 0 }, { d: 28, lane: -1 } ] },
-          F6: { span: 16, cells: [ { d: 0, kind: "slime", lane: 1 } ],
-            mora: [ { d: -8, lane: 1, lift: 0 }, { d: -4, lane: 1, lift: 0.55 },
-                    { d: 0, lane: 1, lift: 1 }, { d: 4, lane: 1, lift: 0.55 },
-                    { d: 8, lane: 1, lift: 0 } ] },
-          F7: { span: 36, deckLane: -1, cells: [
-              { d: 0, kind: "hilichurl", lane: 0 } ],
-            mora: [ { d: 13, lane: -1 }, { d: 19, lane: -1 }, { d: 25, lane: -1 } ] },
-          F8: { span: 90, cells: [], mora: [
-            { d: 12, lane: 0 }, { d: 16, lane: 0 }, { d: 20, lane: 0 },
-            { d: 56, lane: -1 }, { d: 60, lane: -1 }, { d: 64, lane: -1 },
-            { d: 76, lane: 1 }, { d: 80, lane: 1 } ] }
-        };
-        /* Mondstadt lap-1 sample sequence, unchanged from the approved
-           sample: F2/F6 repeat once to fill their segments, F5 repeats
-           mirrored so the safe snake never forces a reversal. */
-        var MONDSTADT_SAMPLE = [
-          { form: "WARM", at: 0,   seg: [0, 40] },
-          { form: "F1",   at: 54,  seg: [40, 90] },
-          { form: "F2",   at: 96,  seg: [90, 140] },
-          { form: "F2",   at: 120, seg: [90, 140] },
-          { form: "F6",   at: 148, seg: [140, 190] },
-          { form: "F6",   at: 172, seg: [140, 190] },
-          { form: "F5",   at: 194, seg: [190, 260] },
-          { form: "F5",   at: 230, seg: [190, 260], mirror: true },
-          { form: "F8",   at: 260, seg: [260, 350] }
-        ];
-        var formationPlan = null, planIdx = 0, slotIdx = 0, planLap = 1;
-        var formationCheck = null, formationRedraws = 0, slotLog = [];
-        /* compat views of the Mondstadt sample for debug tooling */
-        var samplePlan = null, sampleMirror = false, sampleCheck = null, sampleLog = [];
-        function formationLocalRng(seed) {
-          var a = seed >>> 0;
-          return function () {
-            a |= 0; a = (a + 0x6D2B79F5) | 0;
-            var x = Math.imul(a ^ (a >>> 15), 1 | a);
-            x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-            return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-          };
-        }
-        function planItem(plan, kind, lane, at, form, nation, lift, elev) {
-          plan.items.push({ kind: kind, lane: lane, at: at, form: form,
-                            nation: nation, lift: lift || 0, elev: elev || 0 });
-        }
-        /* Instantiate one formation at an absolute anchor. rand drives
-           mirroring / lane choices; ctx carries cross-formation links
-           (F5 snake direction, F6 linked lane for Fontaine arcs). */
-        function addFormation(plan, form, anchor, nation, rand, ctx) {
-          var lap = plan.lap, i, lane;
-          var mirror = rand() < 0.5;
-          var span = formationSpan(form, anchor, lap);
-          plan.formations.push({ form: form, at: anchor, nation: nation,
-                                 mirror: mirror, span: span });
-          if (form === "F1") {
-            lane = Math.floor(rand() * 3) - 1;
-            var g = f1Gap(lap);
-            planItem(plan, "slime", lane, anchor, form, nation);
-            planItem(plan, "slime", lane, anchor + g, form, nation);
-            [6, 9, g + 5, g + 8].forEach(function (d) {
-              planItem(plan, "mora", lane, anchor + d, form, nation);
-            });
-          } else if (form === "F2" || form === "F3") {
-            var kind = form === "F2" ? "slime" : "specter";
-            for (i = -1; i <= 1; i++) planItem(plan, kind, i, anchor, form, nation);
-            lane = Math.floor(rand() * 3) - 1;
-            planItem(plan, "mora", lane, anchor + 6, form, nation);
-            planItem(plan, "mora", lane, anchor + 9, form, nation);
-          } else if (form === "F2F3") {
-            var dg = anchorReqAt(anchor, lap);
-            for (i = -1; i <= 1; i++) planItem(plan, "slime", i, anchor, form, nation);
-            for (i = -1; i <= 1; i++) planItem(plan, "specter", i, anchor + dg, form, nation);
-            lane = Math.floor(rand() * 3) - 1;
-            planItem(plan, "mora", lane, anchor + 6, form, nation);
-            planItem(plan, "mora", lane, anchor + dg + 6, form, nation);
-            planItem(plan, "mora", lane, anchor + dg + 9, form, nation);
-          } else if (form === "F4") {
-            /* guard gate: ruin guard centre (red circle = centre lane),
-               slimes on both sides; slide the centre or jump a side */
-            planItem(plan, "slime", -1, anchor, form, nation);
-            planItem(plan, "ruin", 0, anchor, form, nation);
-            planItem(plan, "slime", 1, anchor, form, nation);
-            lane = rand() < 0.6 ? 0 : (rand() < 0.5 ? -1 : 1);
-            planItem(plan, "mora", lane, anchor + 8, form, nation);
-            planItem(plan, "mora", lane, anchor + 11, form, nation);
-          } else if (form === "F5" || form === "F5m") {
-            var dir;
-            if (form === "F5m") dir = ctx.lastF5Dir ? -ctx.lastF5Dir : -1;
-            else dir = mirror ? -1 : 1;
-            ctx.lastF5Dir = dir;
-            plan.formations[plan.formations.length - 1].form = "F5";
-            plan.formations[plan.formations.length - 1].mirror = dir < 0;
-            planItem(plan, "hilichurl", -dir, anchor, "F5", nation);
-            planItem(plan, "hilichurl", 0, anchor + F5_ROW, "F5", nation);
-            planItem(plan, "hilichurl", dir, anchor + F5_ROW * 2, "F5", nation);
-            planItem(plan, "mora", dir, anchor - 4, "F5", nation);
-            planItem(plan, "mora", dir, anchor + 8, "F5", nation);
-            planItem(plan, "mora", 0, anchor + 20, "F5", nation);
-            planItem(plan, "mora", -dir, anchor + 28, "F5", nation);
-          } else if (form === "F6" || form === "F6L") {
-            lane = (form === "F6L" && ctx.lastF6Lane != null)
-              ? ctx.lastF6Lane : Math.floor(rand() * 3) - 1;
-            ctx.lastF6Lane = lane;
-            plan.formations[plan.formations.length - 1].form = "F6";
-            var s = Math.min(5, Math.max(4, speedMpsAt(anchor) * 0.15));
-            planItem(plan, "slime", lane, anchor, "F6", nation);
-            [[-2, 0], [-1, 0.55], [0, 1], [1, 0.55], [2, 0]].forEach(function (p) {
-              planItem(plan, "mora", lane, anchor + p[0] * s, "F6", nation, p[1]);
-            });
-          } else if (form === "F7") {
-            /* deck choice: ramp lane up to the primogem line, hilichurl
-               centre, far lane safe on the flat. Lane changes never lift
-               you onto the deck; only the ramp does. */
-            var deckLane = mirror ? 1 : -1, safeLane = -deckLane;
-            planItem(plan, "hilichurl", 0, anchor, form, nation);
-            plan.items.push({ kind: "deck", lane: deckLane, at: anchor,
-                              endAt: anchor + F7_DECK_LEN, form: form,
-                              nation: nation, lift: 0, elev: 0 });
-            planItem(plan, "mora", deckLane, anchor - 7, form, nation);
-            planItem(plan, "mora", deckLane, anchor - 3.5, form, nation);
-            planItem(plan, "mora", safeLane, anchor + 8, form, nation);
-            planItem(plan, "mora", safeLane, anchor + 12, form, nation);
-            [13, 19, 25, 31].forEach(function (d) {
-              planItem(plan, "mora", deckLane, anchor + d, form, nation, 0, 1);
-            });
-            [16, 22, 28].forEach(function (d) {
-              planItem(plan, "primo", deckLane, anchor + d, form, nation, 0, 1);
-            });
-          }
-        }
-        function formationAdvance(form, anchor, lap, dense, rand) {
-          var jitter = dense ? 0 : rand() * (lap <= 1 ? 3 : lap === 2 ? 2 : 1.5);
-          var span = formationSpan(form, anchor, lap);
-          var clear = form === "F7" ? F7_DECK_LEN + 21 /* deck + landing clear */
-                    : span + rowClearAt(anchor + 45, lap);
-          /* req grows with speed: size the gap for where the next
-             anchor will actually land, not for this one */
-          return Math.max(anchorReqAt(anchor + 45, lap), clear) + jitter;
-        }
-        function buildNation(plan, nation, rand, ctx) {
-          var lap = plan.lap, base = plan.base + nation * SEGMENT_M;
-          var tpl = NATION_TEMPLATES[nation];
-          var slot1 = base + 150, slot2 = base + 320;
-          plan.slots.push({ at: slot1, nation: nation });
-          if (nation !== 6) plan.slots.push({ at: slot2, nation: nation });
-          /* entry + breather mora threads (sparse, guide the safe line) */
-          var entryLane = Math.floor(rand() * 3) - 1, i;
-          [12, 16, 20].forEach(function (d) {
-            planItem(plan, "mora", entryLane, base + d, "F8", nation);
-          });
-          [slot1, slot2].forEach(function (slot, si) {
-            if (nation === 6 && si === 1) return;
-            var l1 = Math.floor(rand() * 3) - 1, l2 = Math.floor(rand() * 3) - 1;
-            [-24, -20, -16].forEach(function (d) {
-              planItem(plan, "mora", l1, slot + d, "F8", nation);
-            });
-            [12, 16].forEach(function (d) {
-              planItem(plan, "mora", l2, slot + d, "F8", nation);
-            });
-          });
-          if (nation === 6) { /* long F8 run-in to the reunion screen */
-            var l3 = Math.floor(rand() * 3) - 1;
-            [262, 278, 294, 310, 326].forEach(function (d) {
-              planItem(plan, "mora", l3, base + d, "F8", nation);
-            });
-          }
-          var segments = [
-            { list: tpl.a, cursor: base + 40, limit: slot1 - 40 },
-            { list: tpl.b, cursor: slot1 + 26,
-              limit: nation === 6 ? base + 250 : slot2 - 40 }
-          ];
-          segments.forEach(function (seg) {
-            for (i = 0; i < seg.list.length; i++) {
-              var form = seg.list[i];
-              /* lap 2+ double rows: an F2 may be followed tight by F3 */
-              if (form === "F2" && lap >= 2 && rand() < (lap === 2 ? 0.4 : 0.55))
-                form = "F2F3";
-              var anchor = seg.cursor;
-              if (anchor + formationSpan(form, anchor, lap) > seg.limit) continue;
-              addFormation(plan, form, anchor, nation, rand, ctx);
-              seg.cursor = anchor + formationAdvance(form, anchor, lap, tpl.dense, rand);
-            }
-          });
-        }
-        function buildMondstadtSample(plan, rand) {
-          var mirror = rand() < 0.5;
-          var f2MoraLane = Math.floor(rand() * 3) - 1;
-          plan.sampleMirror = mirror;
-          MONDSTADT_SAMPLE.forEach(function (seq) {
-            var tpl = FORMATIONS[seq.form];
-            var flip = (mirror ? -1 : 1) * (seq.mirror ? -1 : 1);
-            if (tpl.cells.length)
-              plan.formations.push({ form: seq.form, at: seq.at, nation: 0,
-                                     mirror: flip < 0, span: formationSpan(seq.form, seq.at, 1) });
-            tpl.cells.forEach(function (c) {
-              planItem(plan, c.kind, c.lane * flip, seq.at + c.d, seq.form, 0);
-            });
-            tpl.mora.forEach(function (m) {
-              var mLane = seq.form === "F2" ? f2MoraLane : m.lane;
-              planItem(plan, "mora", mLane * flip, seq.at + m.d, seq.form, 0, m.lift || 0);
-            });
-          });
-          plan.slots.push({ at: SAMPLE_BUFF_AT_M, nation: 0 });
-        }
-        function buildLapPlan(lap, seed) {
-          var rand = formationLocalRng(seed);
-          var plan = { lap: lap, base: (lap - 1) * LAP_M, items: [],
-                       slots: [], formations: [], sampleMirror: false };
-          var ctx = { lastF5Dir: 0, lastF6Lane: null };
-          if (lap === 1) buildMondstadtSample(plan, rand);
-          for (var nation = lap === 1 ? 1 : 0; nation < REGION_COUNT; nation++)
-            buildNation(plan, nation, rand, ctx);
-          plan.items.sort(function (a, b) { return a.at - b.at; });
-          plan.slots.sort(function (a, b) { return a.at - b.at; });
-          plan.formations.sort(function (a, b) { return a.at - b.at; });
-          return plan;
-        }
-        /* Full-lap validator: nation attribution + must-includes, the five
-           fairness bans, anchor gaps / reaction floors, row reachability
-           with action compatibility, breather + buff-slot clearance and
-           deck landing clearance. */
-        function validateLapPlan(plan) {
-          var errors = [], lap = plan.lap, i, j;
-          var obstacles = plan.items.filter(function (o) { return isObstacleKind(o.kind); });
-          var rows = {}, rowAts = [];
-          obstacles.forEach(function (o) {
-            var key = Math.round(o.at * 100);
-            if (!rows[key]) { rows[key] = { at: o.at, cells: [] }; rowAts.push(key); }
-            rows[key].cells.push(o);
-          });
-          rowAts.sort(function (a, b) { return a - b; });
-          var rowList = rowAts.map(function (k) { return rows[k]; });
-          /* nation attribution + must-includes + density */
-          for (i = 0; i < REGION_COUNT; i++) {
-            var forms = plan.formations.filter(function (f) { return f.nation === i; });
-            var must = (lap === 1 && i === 0) ? ["F1", "F2", "F6", "F5"]
-                                             : NATION_TEMPLATES[i].must;
-            must.forEach(function (m) {
-              var found = forms.some(function (f) {
-                return f.form === m || (m === "F2" && f.form === "F2F3") ||
-                       (m === "F3" && f.form === "F2F3");
-              });
-              if (!found) errors.push("nation " + i + " missing must formation " + m);
-            });
-            if (forms.length < 4) errors.push("nation " + i + " only " + forms.length + " formations");
-            forms.forEach(function (f) {
-              var local = f.at - plan.base - i * SEGMENT_M;
-              if (local < 30 || local > 300)
-                errors.push(f.form + " anchor outside nation " + i + " at local " + Math.round(local));
-            });
-          }
-          /* row bans: three hilichurls, ruin + specter, no survivable lane */
-          rowList.forEach(function (row) {
-            var hili = 0, ruin = false, specter = false, survivable = false, occ = {};
-            row.cells.forEach(function (c) {
-              occ[c.lane] = c.kind;
-              if (c.kind === "hilichurl") hili++;
-              if (c.kind === "ruin") ruin = true;
-              if (c.kind === "specter") specter = true;
-            });
-            if (hili >= 3) errors.push("three hilichurls in one row at " + Math.round(row.at) + "m");
-            if (ruin && specter) errors.push("ruin guard + specter in one row at " + Math.round(row.at) + "m");
-            for (var lane = -1; lane <= 1; lane++) {
-              var k = occ[lane];
-              if (!k || k === "slime" || k === "barrel" || k === "specter" || k === "ruin")
-                survivable = true;
-            }
-            if (!survivable) errors.push("no survivable lane at " + Math.round(row.at) + "m");
-          });
-          /* mora/primogems never share a lane with a hilichurl / ruin guard */
-          plan.items.forEach(function (it) {
-            if (it.kind !== "mora" && it.kind !== "primo") return;
-            obstacles.forEach(function (ob) {
-              if ((ob.kind === "hilichurl" || ob.kind === "ruin") &&
-                  ob.lane === it.lane && Math.abs(ob.at - it.at) < 7 &&
-                  Math.abs((ob.elev || 0) - (it.elev || 0)) < 0.6)
-                errors.push(it.kind + " on " + ob.kind + " lane at " + Math.round(it.at) + "m");
-            });
-          });
-          /* anchor gaps + reaction floors; row clearance between formations
-             (the approved Mondstadt sample keeps its own F5 snake spacing) */
-          var minGap = 1e9, minReact = 1e9;
-          for (i = 1; i < plan.formations.length; i++) {
-            var prev = plan.formations[i - 1], cur = plan.formations[i];
-            var gap = cur.at - prev.at;
-            var react = gap / speedMpsAt(cur.at);
-            if (gap < minGap) minGap = gap;
-            if (react < minReact) minReact = react;
-            if (gap < anchorReqAt(cur.at, lap) - 0.01)
-              errors.push("decision gap " + gap.toFixed(1) + "m before " + Math.round(cur.at) + "m");
-            if (react < lapParams(lap).react - 0.01)
-              errors.push("reaction " + react.toFixed(2) + "s before " + Math.round(cur.at) + "m");
-            var samplePair = lap === 1 && prev.nation === 0 && cur.nation === 0;
-            var prevLastRow = prev.at + prev.span, rowGap = cur.at - prevLastRow;
-            if (!samplePair && rowGap < rowClearAt(cur.at, lap) - 0.01)
-              errors.push("row clearance " + rowGap.toFixed(1) + "m before " + Math.round(cur.at) + "m");
-          }
-          /* intra-formation spacings fixed by the design */
-          plan.formations.forEach(function (f) {
-            if (f.form === "F5" && f.span !== F5_ROW * 2) errors.push("F5 span changed");
-            if (f.form === "F1" && lap === 1 && f.span !== 18) errors.push("F1 spacing is not 18m");
-          });
-          /* deck landing clearance + no obstacle inside a deck span */
-          plan.items.filter(function (o) { return o.kind === "deck"; }).forEach(function (d) {
-            obstacles.forEach(function (ob) {
-              if (ob.at > d.at + 0.01 && ob.at <= d.endAt + 15)
-                errors.push("obstacle in deck/landing zone at " + Math.round(ob.at) + "m");
-            });
-          });
-          /* breather slots: 40m+ clear before, 26m+ after, spaced apart */
-          plan.slots.forEach(function (slot, si) {
-            obstacles.forEach(function (ob) {
-              if (ob.at < slot.at && slot.at - ob.at < 40)
-                errors.push("obstacle " + (slot.at - ob.at).toFixed(1) + "m before buff slot " + Math.round(slot.at));
-              if (ob.at > slot.at && ob.at - slot.at < 26)
-                errors.push("obstacle " + (ob.at - slot.at).toFixed(1) + "m after buff slot " + Math.round(slot.at));
-              if (Math.abs(ob.at - slot.at) < 0.01)
-                errors.push("buff slot shares a row at " + Math.round(slot.at));
-            });
-            if (si > 0 && slot.at - plan.slots[si - 1].at < 150)
-              errors.push("buff slots too close at " + Math.round(slot.at));
-          });
-          /* nation-end breather: last row at least 50m before the border */
-          for (i = 0; i < REGION_COUNT; i++) {
-            var end = plan.base + (i + 1) * SEGMENT_M;
-            obstacles.forEach(function (ob) {
-              if (ob.nation === i && end - ob.at < 50)
-                errors.push("obstacle inside nation-end breather at " + Math.round(ob.at) + "m");
-            });
-          }
-          /* reachability DP: lane budget by row gap + jump/slide timing */
-          var deckRows = {};
-          plan.formations.forEach(function (f) {
-            if (f.form === "F7") deckRows[Math.round(f.at * 100)] = true;
-          });
-          function passType(kind) {
-            if (!kind) return "free";
-            if (kind === "slime" || kind === "barrel") return "jump";
-            if (kind === "specter" || kind === "ruin") return "slide";
-            return "blocked";
-          }
-          function actionOk(prevType, nextType, gapM, atM) {
-            var t = gapM / speedMpsAt(atM);
-            if (prevType === "jump" && nextType === "slide") return t >= 0.34;
-            if (prevType === "jump" && nextType === "jump") return t >= 0.40;
-            if (prevType === "slide" && nextType === "jump") return t >= 0.18;
-            return true;
-          }
-          var reach = lap === 1 ? { "0:free": true }
-                                : { "-1:free": true, "0:free": true, "1:free": true };
-          var prevAt = plan.base;
-          for (i = 0; i < rowList.length; i++) {
-            var row = rowList[i], occ2 = {}, next = {};
-            row.cells.forEach(function (c) { occ2[c.lane] = c.kind; });
-            var isDeckRow = !!deckRows[Math.round(row.at * 100)];
-            var deckLane = null;
-            if (isDeckRow) {
-              var dItem = plan.items.filter(function (o) {
-                return o.kind === "deck" && Math.abs(o.at - row.at) < 0.01;
-              })[0];
-              if (dItem) deckLane = dItem.lane;
-            }
-            var gapM = row.at - prevAt;
-            var budget = gapM >= 16 ? 2 : gapM >= 8 ? 1 : 0;
-            for (var lane2 = -1; lane2 <= 1; lane2++) {
-              var type = lane2 === deckLane ? "deck" : passType(occ2[lane2]);
-              if (type === "blocked") continue;
-              Object.keys(reach).forEach(function (key) {
-                var parts = key.split(":");
-                var pLane = parseInt(parts[0], 10), pType = parts[1];
-                var laneBudget = pType === "deck" ? 2 : budget;
-                if (Math.abs(lane2 - pLane) <= laneBudget &&
-                    actionOk(pType, type, gapM, row.at))
-                  next[lane2 + ":" + type] = true;
-              });
-            }
-            if (!Object.keys(next).length) {
-              errors.push("no reachable survivable lane at " + Math.round(row.at) + "m");
-              break;
-            }
-            reach = next; prevAt = row.at;
-          }
-          /* F5 mora snake must not force a direction reversal <15m apart */
-          var guide = plan.items.filter(function (o) { return o.form === "F5" && o.kind === "mora"; });
-          var lastDir = 0, lastTurnAt = -99;
-          for (i = 1; i < guide.length; i++) {
-            var dir = guide[i].lane - guide[i - 1].lane;
-            if (!dir || guide[i].at - guide[i - 1].at > 40) { lastDir = 0; continue; }
-            dir = dir > 0 ? 1 : -1;
-            if (lastDir && dir !== lastDir && guide[i].at - lastTurnAt < 15)
-              errors.push("forced reversal <15m at " + Math.round(guide[i].at) + "m");
-            if (dir !== lastDir) { lastDir = dir; lastTurnAt = guide[i].at; }
-          }
-          return { ok: errors.length === 0, errors: errors,
-                   minGap: Math.round(minGap * 10) / 10,
-                   minReact: Math.round(minReact * 100) / 100 };
-        }
-        /* Simulate full laps (20x lap 1, 10x lap 2, 10x lap 3); any
-           unsolvable plan is redrawn and redraws are counted. */
-        function runFormationSelfCheck() {
-          var byLap = {}, passed = 0, redraws = 0, failures = [], runs = 0;
-          var minGap = 1e9, minReact = 1e9;
-          [[1, 20], [2, 10], [3, 10]].forEach(function (spec) {
-            var lap = spec[0], n = spec[1], lapPassed = 0;
-            for (var i = 0; i < n; i++) {
-              runs++;
-              var ok = false;
-              for (var attempt = 0; attempt < 20 && !ok; attempt++) {
-                var seed = (runSeed ^ (lap * 2246822519) ^ (i * 2654435761) ^
-                            (attempt * 40503)) >>> 0;
-                var plan = buildLapPlan(lap, seed);
-                var v = validateLapPlan(plan);
-                if (v.ok) {
-                  ok = true; passed++; lapPassed++;
-                  if (v.minGap < minGap) minGap = v.minGap;
-                  if (v.minReact < minReact) minReact = v.minReact;
-                } else { redraws++; if (attempt === 19) failures.push(v.errors); }
+        /* Generation self-check (probe): replays spawnRow across distances
+           and validates the fairness rules, barrel rules included.
+           Restores live state afterwards. */
+        function generationSelfCheck(rows) {
+          var saved = { traveled: traveled, entities: entities, decks: decks, speed: speed,
+                        patternLog: patternLog, rngState: rngState, runSeed: runSeed,
+                        nextDeckAt: nextDeckAt, rhythmOffset: rhythmOffset, onDeck: onDeck };
+          var res = { rows: 0, walls: 0, barrelRows: 0, violations: [] };
+          entities = []; decks = []; patternLog = []; onDeck = null;
+          speed = 24; rhythmOffset = 0;
+          seedRng(987654321);
+          var dists = [80, 200, 400, 800, 1500, 2600, 4200];
+          for (var di = 0; di < dists.length; di++) {
+            traveled = dists[di] / 0.85;
+            var per = Math.floor(rows / dists.length);
+            for (var ri = 0; ri < per; ri++) {
+              var beforeEntry = patternLog.length ? patternLog[patternLog.length - 1] : null;
+              var beforeCount = entities.length;
+              spawnRow();
+              var newEnts = entities.slice(beforeCount);
+              res.rows++;
+              var entry = patternLog.length ? patternLog[patternLog.length - 1] : null;
+              if (!entry || entry === beforeEntry) continue;
+              var kinds = entry.kinds;
+              if (kinds.length === 3 && entry.zOff === 0) {
+                res.walls++;
+                var passable = kinds.some(function (k) { return k === "slime" || k === "barrel" || k === "specter" || k === "ruin"; });
+                if (!passable) res.violations.push({ d: entry.d, rule: "wall-no-passable-lane", kinds: kinds });
+                var barrels = kinds.filter(function (k) { return k === "barrel"; }).length;
+                if (barrels >= 3) res.violations.push({ d: entry.d, rule: "three-barrel-wall", kinds: kinds });
+                if (barrels > 0 && kinds.indexOf("specter") >= 0) res.violations.push({ d: entry.d, rule: "barrel+specter-row", kinds: kinds });
               }
-            }
-            byLap[lap] = { runs: n, passed: lapPassed };
-          });
-          return { runs: runs, passed: passed, redraws: redraws, failures: failures,
-                   byLap: byLap, minGap: minGap, minReact: minReact };
-        }
-        function initFormationLap(lap) {
-          planLap = lap;
-          var attempts = 0, v = null;
-          do {
-            var seed = (runSeed ^ (lap * 2246822519) ^ (attempts * 40503)) >>> 0;
-            formationPlan = buildLapPlan(lap, seed);
-            v = validateLapPlan(formationPlan);
-            attempts++;
-          } while (!v.ok && attempts < 20);
-          formationRedraws = attempts - 1;
-          planIdx = 0; slotIdx = 0;
-          if (lap === 1) {
-            sampleMirror = formationPlan.sampleMirror;
-            samplePlan = { items: formationPlan.items.filter(function (o) { return o.nation === 0; }) };
-            sampleLog = MONDSTADT_SAMPLE.map(function (seq) {
-              return { form: seq.form, at: seq.at,
-                       mirror: sampleMirror !== !!seq.mirror };
-            });
-          }
-        }
-        function initFormationSystem() {
-          formationCheck = runFormationSelfCheck();
-          sampleCheck = formationCheck;
-          slotLog = [];
-          initFormationLap(1);
-        }
-        function nextBuffType() { return BUFF_CYCLE[buffCycleIdx % BUFF_CYCLE.length]; }
-        function updateFormationSpawns() {
-          if (!formationPlan) return;
-          var distM = distanceMeters();
-          while (planIdx < formationPlan.items.length) {
-            var it = formationPlan.items[planIdx];
-            var z = it.at / 0.85 - traveled;
-            var horizon = it.kind === "deck" ? SPAWN_Z + 30 : SPAWN_Z;
-            if (z > horizon) break;
-            planIdx++;
-            if (z <= -2) continue; /* warped past it: never pop in behind */
-            if (it.kind === "deck") {
-              decks.push({ start: it.at / 0.85, end: it.endAt / 0.85,
-                           lanes: [it.lane], decorated: true, hinted: false,
-                           theme: it.nation, form: "F7" });
-            } else if (it.kind === "mora" || it.kind === "primo") {
-              entities.push({ kind: it.kind, lane: it.lane, z: z, spin: it.at * 0.7,
-                              taken: false, lift: it.lift || 0, elev: it.elev || 0,
-                              form: it.form });
-            } else {
-              entities.push({ kind: it.kind, lane: it.lane, laneF: it.lane, z: z,
-                              spin: it.at * 0.7, taken: false, lift: 0, elev: 0,
-                              drift: 0, form: it.form });
+              if (kinds.indexOf("barrel") >= 0) {
+                res.barrelRows++;
+                if (entry.d < 70) res.violations.push({ d: entry.d, rule: "barrel-before-70m", kinds: kinds });
+              }
+              if (entry.zOff > 0) {
+                var row2 = newEnts.filter(function (e) { return isObstacleKind(e.kind) && Math.abs(e.z - (SPAWN_Z + entry.zOff)) < 0.6; })
+                                   .map(function (e) { return e.kind; });
+                if (row2.indexOf("barrel") >= 0 && row2.indexOf("specter") >= 0)
+                  res.violations.push({ d: entry.d, rule: "combo-barrel+specter-row", kinds: row2 });
+              }
+              for (var ei = 0; ei < newEnts.length; ei++) {
+                var ce = newEnts[ei];
+                if (ce.kind !== "mora" && ce.kind !== "primo") continue;
+                if (collectibleBlocked(ce.lane, ce.z, ce.elev || 0))
+                  res.violations.push({ d: entry.d, rule: "mora-on-nonjumpable", kinds: kinds });
+              }
+              entities = []; /* isolate each generated row: rows are spaced in real play */
             }
           }
-          /* buff slots: spawn the next cycle event so it lands exactly in
-             the breather; wait out a busy event until the last moment,
-             then skip the slot without advancing the cycle */
-          while (slotIdx < formationPlan.slots.length) {
-            var slot = formationPlan.slots[slotIdx];
-            var ahead = slot.at - distM;
-            var offset = nextBuffType() === "item" ? 46 * 0.85 : SPAWN_Z * 0.85;
-            if (ahead > offset) break;
-            if (ahead < -2) { slotIdx++; continue; }
-            if (buffEventBusy()) {
-              if (ahead > 12) break; /* retry next frame; 12m is still a fair jump-grab */
-              slotLog.push({ at: slot.at, skipped: true });
-              slotIdx++;
-              continue;
-            }
-            var type = nextBuffType();
-            var spot = { lane: randLane(), z: Math.max(ahead, 4) / 0.85 };
-            var spawned = type === "item" ? spawnBuffItem(spot)
-                        : type === "jetpack" ? spawnJetpack(spot) : spawnMagnet(spot);
-            if (spawned) {
-              buffCycleIdx++;
-              buffLog.push({ type: type, dist: Math.round(slot.at), slot: true });
-              if (buffLog.length > 60) buffLog.shift();
-              slotLog.push({ at: slot.at, type: type });
-            } else {
-              slotLog.push({ at: slot.at, skipped: true });
-            }
-            slotIdx++;
-          }
-        }
-        /* Boulder fairness gate: the rolling boulder is not part of the
-           formation library, so it may only appear inside a breather
-           window with clear track around its encounter point. */
-        function boulderWindowClear(encounterM) {
-          if (!formationPlan) return true;
-          var i, it;
-          for (i = 0; i < formationPlan.items.length; i++) {
-            it = formationPlan.items[i];
-            if (isObstacleKind(it.kind) && Math.abs(it.at - encounterM) < 34) return false;
-            if (it.kind === "deck" && encounterM > it.at - 10 && encounterM < it.endAt + 20)
-              return false;
-          }
-          for (i = 0; i < formationPlan.slots.length; i++)
-            if (Math.abs(formationPlan.slots[i].at - encounterM) < 24) return false;
-          return true;
+          traveled = saved.traveled; entities = saved.entities; decks = saved.decks;
+          speed = saved.speed; patternLog = saved.patternLog; rngState = saved.rngState;
+          runSeed = saved.runSeed; nextDeckAt = saved.nextDeckAt; rhythmOffset = saved.rhythmOffset;
+          onDeck = saved.onDeck;
+          res.pass = res.violations.length === 0;
+          return res;
         }
         function isObstacleKind(kind) {
           return ["slime","hilichurl","specter","ruin","barrel","boulder"].indexOf(kind) >= 0;
@@ -4022,8 +3186,8 @@
         /* The partner buff is ONE entity: the partner's meme sticker itself
            (Columbina's sticker for Sandrone, Sandrone's for Columbina),
            floating at jump height. Jump up and touch it to trigger the buff. */
-        function spawnBuffItem(spot) {
-          if (!spot) spot = pickClearSpot(46, 11, [0, 8, 16, 24]);
+        function spawnBuffItem() {
+          var spot = pickClearSpot(46, 11, [0, 8, 16, 24]);
           if (!spot) return false; /* every lane occupied: retry, never erase a monster */
           var p = partner();
           entities.push({ kind: "feather", lane: spot.lane, z: spot.z, spin: 0, taken: false, lift: 0, elev: 0 });
@@ -4031,8 +3195,8 @@
           playVoice(p.id, "partnerAppear", 0);
           return true;
         }
-        function spawnJetpack(spot) {
-          if (!spot) spot = pickClearSpot(SPAWN_Z, 11, [0, 8, 16, 24]);
+        function spawnJetpack() {
+          var spot = pickClearSpot(SPAWN_Z, 11, [0, 8, 16, 24]);
           if (!spot) return false;
           entities.push({ kind: "jetpack", lane: spot.lane, z: spot.z, spin: 0, taken: false, lift: 0,
                           elev: deckElevAt(traveled + spot.z, spot.lane) });
@@ -4081,8 +3245,8 @@
           if (buffLog.length > 60) buffLog.shift();
           return true;
         }
-        function spawnMagnet(spot) {
-          if (!spot) spot = pickClearSpot(SPAWN_Z, 11, [0, 8, 16, 24]);
+        function spawnMagnet() {
+          var spot = pickClearSpot(SPAWN_Z, 11, [0, 8, 16, 24]);
           if (!spot) return false;
           entities.push({ kind: "magnet", lane: spot.lane, z: spot.z, spin: 0, taken: false, lift: 0,
                           elev: deckElevAt(traveled + spot.z, spot.lane) });
@@ -4258,7 +3422,6 @@
           if (state !== STATE.REUNION || reunionVideoOn) return;
           ensureAudio();
           hideReunion();
-          initFormationLap(reunionLap + 1); /* mirrored / double-row laps */
           state = STATE.PLAY;
           /* grace window so resuming never means an instant crash */
           invincibleT = Math.max(invincibleT, 1.5);
@@ -4320,7 +3483,7 @@
           magnetPill.classList.remove("show");
           boostT = 0; boostBlend = 0; featherT = 0; doubleJumpUsed = false; updateBoostHud();
           entities = []; particles = []; floaters = []; flyers = []; ghosts = [];
-          decks = []; nextDeckAt = 100000; /* decks come from F7 formations only */
+          decks = []; nextDeckAt = 165;
           goals = freshGoals();
           seedRng((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
           rhythmOffset = Math.floor(rng() * 560);
@@ -4328,9 +3491,9 @@
           entitySeq = 0; removalStats = freshRemovalStats();
           collectStats = { placed: 0, moved: 0, dropped: 0, cleared: 0 };
           flyLandingGraceGiven = false; updateFlyHud();
-          initFormationSystem(); /* full-lap formation plan + 20-run self-check */
-          nextRowIn = 100000; nextBuffIn = 100000; /* rows/buffs are plan-driven */
+          nextRowIn = 30;
           nextPrimoIn = 250 + rng() * 160;
+          nextBuffIn = 105; /* first buff item ~90m in, then 157-247m gaps */
           nextBoulderIn = 470 + rng() * 240;
           camK = 0; camFrom = 0; camTo = 0; camT = 0; applyCamera();
           setBgmRegion(0);
@@ -4428,7 +3591,7 @@
           document.getElementById("res-reunion-row").hidden = lapsCompleted <= 0;
           document.getElementById("res-reunion").textContent = reunionReward();
           document.querySelector(".over-title").textContent =
-            claimed ? t("reunion") : t("caughtTitle");
+            claimed ? t("reunion") : (caughtKind === "barrel" ? t("explodedTitle") : t("caughtTitle"));
           document.getElementById("over-char").textContent =
             t("overChar", charName(selectedChar), regionName(regionInfo(dist).idx), charName(partner().id));
           document.getElementById("res-best").innerHTML =
@@ -4445,21 +3608,22 @@
           if (state !== STATE.PLAY) return;
           state = STATE.CRASH;
           caughtKind = kind;
-          chaser.mode = "catch"; chaser.t = 0;
-          chaser.airCatch = flyT > 0 || player.elev > 0.6;
+          chaser.mode = kind === "barrel" ? "gone" : "catch"; chaser.t = 0;
+          chaser.airCatch = kind !== "barrel" && (flyT > 0 || player.elev > 0.6);
           if (chaser.airCatch) chaser.flying = true;
           hideDanger();
           document.getElementById("voice-bubble").classList.add("crash-dock");
           crashT = 0;
           crashSpeed = speed;
-          shake = 1;
+          shake = kind === "barrel" ? 0.85 : 1;
           flyT = 0; updateFlyHud();
           buzz(60);
           if (kind === "barrel") sfx.explode(); else sfx.crash();
           setTimeout(function () { playVoice(selectedChar, "crash", 2); }, 500);
           var px = playerScreenX(), py = playerFeetY() - H * 0.16;
-          burst(px, py, kind === "barrel" ? "#ff9a3c" : "#ffd97a", 26, 300);
-          burst(px, py, "#ffffff", 12, 190);
+          burst(px, py, kind === "barrel" ? "#ff9a3c" : "#ffd97a", kind === "barrel" ? 38 : 26, kind === "barrel" ? 380 : 300);
+          burst(px, py, "#ffffff", kind === "barrel" ? 18 : 12, 190);
+          if (kind === "barrel") { burst(px, py, "#ff5a3c", 24, 320); flashT = Math.max(flashT, 0.55); }
         }
         var dangerPill = null, dangerFill = null, lastDangerHudAt = -9, dangerTimer = null;
         function showDanger() {
@@ -4583,11 +3747,51 @@
             addTopFloater(t("smash", t("boost_columbina"), e.kind === "barrel" ? 50 : 20), "#fff3cf", 13);
           }
         }
+        var flashT = 0;
+        function explodeDeath(e) {
+          markObstacleRemoved(e, "impact");
+          var ez = Math.max(e.z, 0), es = scaleAt(ez);
+          var bx = laneX(e.lane, ez);
+          var by = groundAt(ez) - (e.elev || 0) * DECK_H * es - H * 0.1 * es;
+          burst(bx, by, "#ff9a3c", 34, 380);
+          burst(bx, by, "#ff5a3c", 22, 320);
+          burst(bx, by, "#ffffff", 14, 230);
+          sparkle(bx, by, "#ffe9a8", 12, laneW * 1.1);
+          flashT = 0.55;
+          crash("barrel");
+        }
         function hitObstacle(e) {
           /* same rules on the ground and in the air (sky Specters included):
              boost smashes, shield blocks, first hit stumbles, second in the
-             danger window is caught — mid-flight the Doctor jets up after you */
+             danger window is caught — mid-flight the Doctor jets up after you.
+             Barrels are the exception: any contact explodes instantly,
+             bypassing the two-hit window. Saves: boost smash (above),
+             shield (consumed), jetpack fly-over / descent grace. */
           if (boostT > 0) { smashObstacle(e); return false; }
+          if (e.kind === "barrel") {
+            if (flyT > 0 && flyLandingGraceGiven) {
+              removalStats.passThrough++;
+              return false; /* jetpack descent grace: the glide path is not fully yours */
+            }
+            if (shield) {
+              setShield(false);
+              invincibleT = 1.6;
+              markObstacleRemoved(e, "shield");
+              shake = Math.max(shake, 0.6);
+              sfx.explode();
+              var bxp = laneX(e.lane, Math.max(e.z, 0));
+              var byp = groundAt(Math.max(e.z, 0)) - (e.elev || 0) * DECK_H * scaleAt(Math.max(e.z, 0)) - H * 0.1;
+              burst(bxp, byp, "#ff9a3c", 36, 360);
+              burst(bxp, byp, "#ff5a3c", 20, 300);
+              burst(bxp, byp, "#ffffff", 12, 220);
+              flashT = Math.max(flashT, 0.32);
+              addTopFloater(t("shieldBlock", t("shield_columbina")), "#dff1ff", 13);
+              playVoice(selectedChar, "shield", 1);
+              return false;
+            }
+            explodeDeath(e);
+            return true;
+          }
           if (invincibleT > 0) {
             removalStats.passThrough++;
             sparkle(playerScreenX(), playerFeetY() - H * 0.18, "#dff1ff", 7, laneW * 0.55);
@@ -5080,6 +4284,7 @@
           timeNow += dt;
           if (state !== STATE.PAUSE && state !== STATE.REUNION) updateCamera(dt);
           updateAmbient(dt);
+          /* C1-PARTICLES BEGIN */ updateC1(dt); /* C1-PARTICLES END */
 
           if (state === STATE.MENU) {
             menuScroll += dt * 6.5;
@@ -5335,29 +4540,36 @@
             if (player.slideT >= SLIDE_DUR) player.slideT = -1;
           }
 
-          /* decks lifecycle (F7 decks arrive via the formation plan) */
+          /* decks lifecycle */
+          if (traveled + SPAWN_Z + 30 >= nextDeckAt) {
+            makeDeck(nextDeckAt);
+            nextDeckAt += 300 + rng() * 190;
+          }
           for (var di = decks.length - 1; di >= 0; di--) {
             var deck = decks[di];
-            if (!deck.hinted && deck.start - traveled <= SPAWN_Z - 4) {
-              deck.hinted = true;
-              addTopFloater(t("deckHint"), "#fff3cf", 12.5);
-            }
+            if (!deck.decorated && deck.start - traveled <= SPAWN_Z - 4) decorateDeck(deck);
             if (deck.end < traveled - 16) decks.splice(di, 1);
           }
 
-          /* spawners: the whole lap is formation-driven (obstacles, mora,
-             decks and breather buff slots come from the validated plan);
-             primogems stay on a loose timer behind the collectible gate,
-             and the boulder may only roll through a breather window */
-          updateFormationSpawns();
+          /* spawners (gap shrinks as speed and distance grow) */
+          nextRowIn -= dz;
+          if (nextRowIn <= 0) {
+            var extraGap = spawnRow() || 0;
+            var phasePos2 = (dist + rhythmOffset) % 560;
+            var gapTime = dist < 200 ? 1.24
+              : phasePos2 < 190 ? 1.1 : phasePos2 < 440 ? clamp(0.95 - dist / 4000, 0.79, 0.95) : 1.34;
+            nextRowIn = Math.max(17, speed * gapTime * (0.9 + rng() * 0.35)) + extraGap;
+          }
           nextPrimoIn -= dz;
           if (nextPrimoIn <= 0) { spawnPrimo(); nextPrimoIn = 340 + rng() * 280; }
-          nextBoulderIn -= dz;
-          if (nextBoulderIn <= 0) {
-            if (boulderWindowClear(dist + 43)) {
-              spawnBoulder(); nextBoulderIn = 390 + rng() * 260;
-            } else nextBoulderIn = 45; /* wait for a breather window */
+          nextBuffIn -= dz;
+          if (nextBuffIn <= 0) {
+            /* 185-290 world units = ~157-247m between buffs, randomised;
+               if an event is still on the field / a buff is active, retry soon */
+            nextBuffIn = spawnBuff() ? 185 + rng() * 105 : 28;
           }
+          nextBoulderIn -= dz;
+          if (nextBoulderIn <= 0) { spawnBoulder(); nextBoulderIn = 390 + rng() * 260; }
 
           /* entities */
           var sliding = slide01() > 0.55;
@@ -5369,7 +4581,7 @@
             if (e.kind === "boulder") move = dz * 1.55; /* rolls toward you */
             e.z -= move;
             e.spin += dt * (e.kind === "boulder" ? 5.2 : 3.4);
-            if (e.kind === "hilichurl" && !e.form && dist > 480 && e.z < 34 && e.z > 6 && !e.taken) {
+            if (e.kind === "hilichurl" && dist > 480 && e.z < 34 && e.z > 6 && !e.taken) {
               /* late-game hilichurls shuffle toward your lane */
               var want = clamp(player.laneF, -1, 1);
               e.laneF += clamp(want - e.laneF, -dt * 0.32, dt * 0.32);
@@ -5449,7 +4661,7 @@
               if (boostT > 0) { smashObstacle(e); continue; }
               if (e.kind === "slime" || e.kind === "barrel") {
                 /* feet must visibly clear the sprite top */
-                var clearH = e.kind === "barrel" ? 0.95 : 0.82; /* feet clear the bigger slime top; jump apex 1.1 keeps a fair window */
+                var clearH = e.kind === "barrel" ? Math.min(0.92, Math.max(0.68, (laneW * 0.78 / SPR.barrel.ratio) / DECK_H + 0.07)) : 0.82; /* barrel: feet must clear the bigger barrel top; jump apex 1.1 keeps a fair window */
                 if (relElev > clearH) { passBonus(t(e.kind === "barrel" ? "passBarrel" : "passJump"), e.kind === "barrel" ? 15 : 10); }
                 else if (hitObstacle(e)) return;
               } else if (e.kind === "specter" || e.kind === "ruin") {
@@ -5485,6 +4697,7 @@
         }
 
         function updateFx(dt) {
+          if (flashT > 0) flashT = Math.max(0, flashT - dt * 1.6);
           var i;
           for (i = particles.length - 1; i >= 0; i--) {
             var p = particles[i];
@@ -5526,7 +4739,7 @@
           var breezeTarget = state === STATE.MENU ? 0.45
             : info.idx === 0 ? info.blend
             : info.prev === 0 ? 1 - info.blend : 0;
-          breezeBlend += (breezeTarget - breezeBlend) * Math.min(1, dt * 1.1);
+          breezeBlend += (breezeTarget - breezeBlend) * (1 - Math.exp(-1.1 * dt));
           var spawnRate = transitionT > 0 ? 10 : idx === 0 ? 3.2 : 4.4;
           var cap = Math.max(4, Math.round((transitionT > 0 ? 23 : idx === 0 ? 12 : 16) * ambientCapMul));
           if (ambient.length < cap && Math.random() < dt * spawnRate) {
@@ -5570,6 +4783,95 @@
             }
           }
         }
+
+        /* C1-PARTICLES BEGIN */
+        /* Per-nation ground/edge ambient particles (visual only, no
+           gameplay effect): shoulders only, never the track centre,
+           drawn under the entities so they can never cover an obstacle
+           or a red ring. Alpha capped at 0.3, pooled, quality-scaled.
+           Delimited for clean rollback with the C1-tagged call lines. */
+        var C1_BUDGET = [[40,25,10],[35,20,8],[45,28,12],[40,25,10],[50,30,12],[45,28,12],[40,25,10]];
+        var c1Parts = [], c1Pool = [];
+        function c1Tier() { return ambientCapMul >= 1 ? 0 : (PARTICLE_CAP > 70 ? 1 : 2); }
+        function c1Cap() { return C1_BUDGET[regionInfo(distanceMeters()).idx][c1Tier()]; }
+        function updateC1(dt) {
+          var dzC = state === STATE.PLAY ? speed * dt : state === STATE.CRASH ? crashSpeed * dt : state === STATE.MENU ? 6.5 * dt : 0;
+          var idx = state === STATE.MENU ? 0 : regionInfo(distanceMeters()).idx;
+          var cap = C1_BUDGET[idx][c1Tier()];
+          if (c1Parts.length < cap && Math.random() < dt * 14) {
+            var p = c1Pool.pop() || {};
+            p.side = Math.random() < 0.5 ? -1 : 1;
+            p.off = 1.85 + Math.random() * 1.15; /* lane units from centre: shoulders only */
+            p.z = 55 + Math.random() * 55;
+            p.yo = Math.random(); /* 0 ground .. 1 lifted */
+            p.r = 1.4 + Math.random() * 2.2;
+            p.rot = Math.random() * 6.28;
+            p.vr = (Math.random() - 0.5) * 1.6;
+            p.phase = Math.random() * 6.28;
+            p.region = idx;
+            p.splash = 0;
+            c1Parts.push(p);
+          }
+          for (var i = c1Parts.length - 1; i >= 0; i--) {
+            var q = c1Parts[i];
+            q.z -= dzC;
+            q.rot += q.vr * dt;
+            if (q.region === 5) q.yo += dt * 0.55; /* Natlan embers rise */
+            if (q.region === 6) q.yo = Math.max(0, q.yo - dt * 0.25); /* snow settles */
+            if (q.splash > 0) q.splash -= dt * 2.4;
+            if (q.region === 4 && q.z < 2 && q.z > -1 && q.splash <= 0 && player.lane === q.side && state === STATE.PLAY)
+              q.splash = 1; /* Fontaine: tiny splash as you pass the puddle lane-side */
+            if (q.z < -4 || q.yo > 1.6) { c1Parts.splice(i, 1); if (c1Pool.length < 60) c1Pool.push(q); }
+          }
+        }
+        function drawC1() {
+          for (var i = 0; i < c1Parts.length; i++) {
+            var q = c1Parts[i];
+            var s = scaleAt(Math.max(q.z, 0));
+            var x = laneX(q.side * q.off, q.z) + Math.sin(timeNow * 1.3 + q.phase) * 6 * s;
+            var yG = groundAt(Math.max(q.z, 0));
+            var fade = clamp01((100 - q.z) / 60) * 0.3; /* alpha cap 0.3, under the 0.35 limit */
+            if (fade <= 0.01) continue;
+            var r = q.r * (0.5 + s);
+            ctx.save();
+            ctx.globalAlpha = fade;
+            if (q.region === 0) { /* Mondstadt: wind wisp + dandelion */
+              ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = Math.max(1, r * 0.5); ctx.lineCap = "round";
+              ctx.beginPath(); ctx.arc(x, yG - H * 0.05 * s - q.yo * H * 0.05 * s, r * 2.2, Math.PI * 1.1, Math.PI * 1.7); ctx.stroke();
+              ctx.fillStyle = "rgba(255,252,235,0.95)";
+              ctx.beginPath(); ctx.arc(x + r * 2, yG - H * 0.07 * s - q.yo * H * 0.05 * s, r * 0.8, 0, Math.PI * 2); ctx.fill();
+            } else if (q.region === 1) { /* Liyue lantern dust */
+              ctx.fillStyle = "rgba(255,205,120,0.95)";
+              ctx.beginPath(); ctx.arc(x, yG - H * 0.04 * s - q.yo * H * 0.08 * s, r, 0, Math.PI * 2); ctx.fill();
+            } else if (q.region === 2) { /* Inazuma sakura petal */
+              ctx.translate(x, yG - H * 0.03 * s - q.yo * H * 0.06 * s); ctx.rotate(q.rot);
+              ctx.fillStyle = "rgba(255,183,213,0.95)";
+              ctx.beginPath(); ctx.ellipse(0, 0, r * 1.5, r * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+            } else if (q.region === 3) { /* Sumeru leaf / spore mote */
+              ctx.fillStyle = "rgba(190,242,170,0.95)";
+              ctx.beginPath(); ctx.arc(x, yG - H * 0.04 * s - q.yo * H * 0.09 * s, r * 0.9, 0, Math.PI * 2); ctx.fill();
+            } else if (q.region === 4) { /* Fontaine puddle sparkle + splash */
+              ctx.fillStyle = "rgba(160,215,255,0.9)";
+              ctx.beginPath(); ctx.ellipse(x, yG, r * 3.2, r * 0.9, 0, 0, Math.PI * 2); ctx.fill();
+              if (q.splash > 0) {
+                ctx.fillStyle = "rgba(200,235,255,0.95)";
+                for (var sp = 0; sp < 3; sp++) {
+                  ctx.beginPath();
+                  ctx.arc(x + (sp - 1) * r * 1.6, yG - r * (2 + q.splash * 2.4), r * 0.55, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+            } else if (q.region === 5) { /* Natlan edge ember */
+              ctx.fillStyle = "rgba(255,150,70,0.95)";
+              ctx.beginPath(); ctx.arc(x, yG - q.yo * H * 0.12 * s, r * 0.85, 0, Math.PI * 2); ctx.fill();
+            } else { /* Nod-Krai frost sparkle + snow */
+              ctx.fillStyle = "rgba(230,245,255,0.95)";
+              ctx.beginPath(); ctx.arc(x, yG - H * 0.03 * s - q.yo * H * 0.07 * s, r * 0.95, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          }
+        }
+        /* C1-PARTICLES END */
 
         /* ================= Drawing: scenery ================= */
         function quad(x1,y1,x2,y2,x3,y3,x4,y4,fill) {
@@ -7292,8 +6594,8 @@
         function entityTopOff(e, s) { /* px from yG up to the visual top (generous) */
           switch (e.kind) {
             case "slime": return laneW * 0.95 * s / SPR.slime.ratio + H * 0.035 * s;
-            case "hilichurl": return Math.max(playerDrawH() * 1.32, Math.min(H * 0.29, laneW * 1.45)) * s;
-            case "barrel": return laneW * 0.52 * s / SPR.barrel.ratio + H * 0.03 * s;
+            case "hilichurl": return Math.max(playerDrawH() * 1.8, Math.min(H * 0.37, laneW * 1.75)) * s;
+            case "barrel": return laneW * 0.78 * s / SPR.barrel.ratio + H * 0.03 * s;
             case "boulder": return laneW * 0.82 * s;
             case "ruin": return Math.max(laneW * 1.3 / SPR.ruin.ratio, playerDrawH() * 1.68) * s;
             case "specter": return playerDrawH() * 0.92 * s + laneW * 0.78 * s / SPR.specter.ratio + H * 0.02 * s;
@@ -7308,7 +6610,7 @@
         function entityHalfW(e, s) {
           switch (e.kind) {
             case "ruin": return Math.max(laneW * 1.3, playerDrawH() * 1.68 * SPR.ruin.ratio) * s / 2;
-            case "hilichurl": return laneW * 0.78 * s;
+            case "hilichurl": return Math.max(playerDrawH() * 1.8, Math.min(H * 0.37, laneW * 1.75)) * (SPR.hilichurl.ratio || 0.52) * s / 2;
             case "slime": return laneW * 0.54 * s;
             case "specter": return laneW * 0.52 * s;
             case "mora": case "primo": return laneW * 0.34 * s;
@@ -7377,7 +6679,7 @@
           if (["slime","hilichurl","ruin","barrel"].indexOf(e.kind) >= 0) {
             ctx.fillStyle = "rgba(20,30,20,0.34)";
             ctx.beginPath();
-            ctx.ellipse(x, yG + H * 0.008 * s, (e.kind === "ruin" ? playerDrawH() * 0.66 : e.kind === "slime" ? laneW * 0.46 : laneW * 0.31) * s, H * 0.017 * s, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, yG + H * 0.008 * s, (e.kind === "ruin" ? playerDrawH() * 0.66 : e.kind === "slime" ? laneW * 0.46 : e.kind === "hilichurl" ? laneW * 0.52 : laneW * 0.46) * s, H * 0.017 * s, 0, 0, Math.PI * 2);
             ctx.fill();
           }
 
@@ -7410,22 +6712,37 @@
             }
             drawSpriteBottom(SPR.slime, x, yBase, h, 0, sqX, sqY);
           } else if (e.kind === "hilichurl") {
-            var hh = Math.max(playerDrawH() * 1.32, Math.min(H * 0.29, laneW * 1.45)) * s; /* taller than jump apex: lane-change only */
+            var hh = Math.max(playerDrawH() * 1.8, Math.min(H * 0.37, laneW * 1.75)) * s; /* much taller than jump apex: lane-change only, readable at a glance */
+            var hw2 = hh * (SPR.hilichurl.ratio || 0.52);
+            var fitHalfH = centerX - Math.abs(x - centerX) - 4;
+            if (hw2 / 2 > fitHalfH) { var fitKH = Math.max(fitHalfH, 12) / (hw2 / 2); hw2 *= fitKH; hh *= fitKH; }
             var sway = Math.sin(timeNow * 5.2 + e.spin) * 0.07;
             var bob = Math.abs(Math.sin(timeNow * 5.2 + e.spin)) * H * 0.012 * s;
+            /* steady red ground ring (same language as Ruin Guard): cannot be jumped */
+            ctx.fillStyle = "rgba(255,90,60,0.18)";
+            ctx.beginPath(); ctx.ellipse(x, yG, laneW * 0.54 * s, H * 0.034 * s, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,120,80,0.55)";
+            ctx.lineWidth = Math.max(1.4, H * 0.005 * s);
+            ctx.beginPath(); ctx.ellipse(x, yG, laneW * 0.54 * s, H * 0.034 * s, 0, 0, Math.PI * 2); ctx.stroke();
             drawSpriteBottom(SPR.hilichurl, x, yG - bob, hh, sway, 1, 1);
             if (s > 0.16) {
               ctx.strokeStyle = "rgba(255,240,200," + (0.3 + 0.3 * Math.abs(Math.sin(timeNow * 5.2 + e.spin))) + ")";
               ctx.lineWidth = Math.max(1.5, H * 0.008 * s);
               ctx.lineCap = "round";
               ctx.beginPath();
-              ctx.arc(x + laneW * 0.13 * s, yG - hh * 0.82, laneW * 0.28 * s,
+              ctx.arc(x + hh * 0.1, yG - hh * 0.82, hh * 0.22,
                       -1.9 + Math.sin(timeNow * 5.2 + e.spin) * 0.5,
                       -0.5 + Math.sin(timeNow * 5.2 + e.spin) * 0.5);
               ctx.stroke();
             }
           } else if (e.kind === "barrel") {
-            var bw = laneW * 0.52 * s, bh = bw / SPR.barrel.ratio;
+            var bw = laneW * 0.78 * s, bh = bw / SPR.barrel.ratio;
+            /* subtle red ground ring: touch = explosion */
+            ctx.fillStyle = "rgba(255,90,60,0.14)";
+            ctx.beginPath(); ctx.ellipse(x, yG, laneW * 0.5 * s, H * 0.03 * s, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "rgba(255,120,80,0.4)";
+            ctx.lineWidth = Math.max(1.2, H * 0.004 * s);
+            ctx.beginPath(); ctx.ellipse(x, yG, laneW * 0.5 * s, H * 0.03 * s, 0, 0, Math.PI * 2); ctx.stroke();
             var wob = Math.sin(timeNow * 7 + e.spin) * 0.045;
             var pulse = 0.6 + 0.4 * Math.sin(timeNow * 8 + e.spin);
             drawGlow(x, yG - bh * 0.5, bh * 0.72, "255,150,60", pulse);
@@ -7716,12 +7033,12 @@
             back) and only a touch bigger than her (~1.08x), so the
             track ahead stays clear. */
         function updateChaser(dt) {
-          chaser.laneF += (player.laneF - chaser.laneF) * Math.min(1, dt * 6);
+          chaser.laneF += (player.laneF - chaser.laneF) * (1 - Math.exp(-6 * dt));
           chaser.t += dt;
           /* elevation mirrors the runner exactly: deck/jump on foot,
              climb to her altitude when jetting, descend in sync */
           if (chaser.flying && chaser.mode !== "gone") {
-            chaser.elev += (player.elev - chaser.elev) * Math.min(1, dt * 5);
+            chaser.elev += (player.elev - chaser.elev) * (1 - Math.exp(-5 * dt));
           } else if (chaser.mode !== "gone") {
             chaser.elev = player.elev;
           }
@@ -8165,7 +7482,7 @@
             var s = scaleAt(e.z);
             var x = laneX(e.lane, e.z);
             var topY = groundAt(e.z) - (e.elev || 0) * DECK_H * s
-              - playerDrawH() * (e.kind === "ruin" ? 1.85 : e.kind === "specter" ? 1.75 : e.kind === "jetpack" ? 1.5 : 1.25) * s
+              - playerDrawH() * (e.kind === "ruin" ? 1.85 : e.kind === "specter" ? 1.75 : e.kind === "jetpack" ? 1.5 : e.kind === "hilichurl" ? 2.05 : 1.25) * s
               + Math.sin(timeNow * 6) * 4;
             var alpha = Math.min(1, (28 - e.z) / 8) * Math.min(1, e.z / 8 + 0.3);
             ctx.save();
@@ -8224,6 +7541,7 @@
             ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
           }
           drawScene();
+          /* C1-PARTICLES BEGIN */ drawC1(); /* C1-PARTICLES END */
           sortedBuf.length = 0;
           for (var si = 0; si < entities.length; si++) sortedBuf.push(entities[si]);
           var sorted = sortedBuf.sort(byZDesc);
@@ -8243,6 +7561,10 @@
 
           if (state === STATE.CRASH) {
             ctx.fillStyle = "rgba(198,59,59," + Math.max(0, 0.2 - crashT * 0.26) + ")";
+            ctx.fillRect(0, 0, W, H);
+          }
+          if (flashT > 0) {
+            ctx.fillStyle = "rgba(255,244,214," + (flashT * 0.85).toFixed(3) + ")";
             ctx.fillRect(0, 0, W, H);
           }
           updateFxVignette();
@@ -8267,9 +7589,9 @@
            adaptive resolution: step DPR down if frames run long, back up
            when there is headroom. */
         var lastTs = performance.now();
-        var simAcc = 0, SIM_STEP = 1 / 120;
+        var simAcc = 0, SIM_STEP = 1 / 240;
         var frameDts = new Float32Array(900), frameDtHead = 0, frameDtCount = 0;
-        var qualityCheckIn = 150, qualityGoodStreak = 0;
+        var qualityCheckIn = 2.5, qualityGoodStreak = 0;
         var perfUpdMs = 0, perfDrawMs = 0;
         function frame(ts) {
           var rawDt = (ts - lastTs) / 1000;
@@ -8295,8 +7617,9 @@
              period so every frame scrolls the same distance; genuinely
              slow frames (no near match) keep their real dt. */
           var snapBest = 0, snapDiff = 0.0022;
-          for (var rIdx = 0; rIdx < 2; rIdx++) {
-            var period = rIdx === 0 ? 1 / 120 : 1 / 60;
+          var snapPeriods = [1 / 144, 1 / 120, 1 / 90, 1 / 60];
+          for (var rIdx = 0; rIdx < snapPeriods.length; rIdx++) {
+            var period = snapPeriods[rIdx];
             var kFrames = Math.max(1, Math.round(frameDt / period));
             var cand = kFrames * period;
             if (Math.abs(frameDt - cand) < snapDiff) {
@@ -8310,10 +7633,12 @@
           for (var si = 0; si < steps; si++) update(stepDt);
           var tDraw0 = performance.now();
           draw();
-          perfUpdMs += (tDraw0 - tUpd0 - perfUpdMs) * 0.05;
-          perfDrawMs += (performance.now() - tDraw0 - perfDrawMs) * 0.05;
-          if (--qualityCheckIn <= 0) {
-            qualityCheckIn = 150;
+          var perfK = 1 - Math.exp(-3 * frameDt);
+          perfUpdMs += (tDraw0 - tUpd0 - perfUpdMs) * perfK;
+          perfDrawMs += (performance.now() - tDraw0 - perfDrawMs) * perfK;
+          qualityCheckIn -= frameDt;
+          if (qualityCheckIn <= 0) {
+            qualityCheckIn = 2.5;
             var st = fpsStats(150);
             /* DPR only ever steps DOWN within a session, and only in the
                menu: reallocating the canvas mid-run rebuilds every tile
@@ -8406,22 +7731,6 @@
                      bgmGainNow: bgmGain ? Math.round(bgmGain.gain.value * 100) / 100 : null,
                      voicePlaying: voicePlaying(),
                      buffLog: buffLog.slice(), voiceLog: voiceLog.slice(), patternLog: patternLog.slice(-40),
-                     formation: { lap: planLap, check: formationCheck,
-                               redraws: formationRedraws, slotLog: slotLog.slice(),
-                               slots: formationPlan ? formationPlan.slots.map(function (s) { return Math.round(s.at); }) : [],
-                               nations: formationPlan ? [0,1,2,3,4,5,6].map(function (n) {
-                                 return formationPlan.formations
-                                   .filter(function (f) { return f.nation === n; })
-                                   .map(function (f) { return f.form + "@" + Math.round(f.at); });
-                               }) : [] },
-                     sample: { mirror: sampleMirror, check: sampleCheck,
-                               sequence: sampleLog, legacyArmed: true,
-                               buffAtM: SAMPLE_BUFF_AT_M,
-                               obstacles: samplePlan ? samplePlan.items
-                                 .filter(function (o) { return o.kind !== "mora"; })
-                                 .map(function (o) { return { form: o.form, kind: o.kind, lane: o.lane, at: o.at }; }) : [],
-                               mora: samplePlan ? samplePlan.items
-                                 .filter(function (o) { return o.kind === "mora"; }).length : 0 },
                      decks: decks.map(function (d) { return { start: Math.round(d.start - traveled), end: Math.round(d.end - traveled), lanes: d.lanes }; }),
                      entities: entities.filter(function (e) { return !e.taken && e.z > -2 && e.z < 40; })
                        .map(function (e) { return { id: e.id || 0, kind: e.kind, lane: Math.round(e.lane * 10) / 10, z: Math.round(e.z), elev: e.elev || 0 }; }) };
@@ -8444,8 +7753,6 @@
           swipe: function (dx, dy) { swipeAction(dx, dy); },
           jetpack: function () { entities.push({ kind: "jetpack", lane: player.lane, z: 6, spin: 0, taken: false, lift: 0, elev: player.elev }); },
           buff: function () { spawnBuff(); },
-          sampleCheck: function () { return runFormationSelfCheck(); },
-          formationCheck: function () { return runFormationSelfCheck(); },
           setLang: function (l) { setLang(l); },
           lang: function () { return lang; },
           jump: doJump, slide: doSlide,
@@ -8453,16 +7760,8 @@
             var target = meters / 0.85;
             var delta = target - traveled;
             traveled = target; menuScroll += delta;
-            entities = []; decks = []; onDeck = null;
-            var lap = Math.floor(meters / LAP_M) + 1;
-            if (!formationPlan || formationPlan.lap !== lap) initFormationLap(lap);
-            planIdx = 0;
-            while (planIdx < formationPlan.items.length &&
-                   formationPlan.items[planIdx].at <= meters) planIdx++;
-            slotIdx = 0;
-            while (slotIdx < formationPlan.slots.length &&
-                   formationPlan.slots[slotIdx].at <= meters) slotIdx++;
-            lapsCompleted = Math.max(lapsCompleted, lap - 1);
+            entities = [];
+            nextRowIn = 26;
             lastSeg = regionInfo(distanceMeters()).seg;
             setBgmRegion(regionInfo(distanceMeters()).idx);
           },
@@ -8488,8 +7787,8 @@
                      playerW: Math.round(playerDrawH() * 0.93), playerFracH: Math.round(playerDrawH() / H * 100) / 100,
                      slideH: Math.round(playerDrawH() * 0.74),
                      dottoreH: Math.round(playerDrawH() * 1.08),
-                     slimeW: Math.round(laneW * 0.95), slimeH: Math.round(laneW * 0.95 / SPR.slime.ratio), hilichurlH: Math.round(Math.max(playerDrawH() * 1.32, Math.min(H * 0.29, laneW * 1.45))),
-                     barrelW: Math.round(laneW * 0.52), ruinH: Math.round(Math.max(laneW * 1.3 / SPR.ruin.ratio, playerDrawH() * 1.68)), ruinW: Math.round(Math.max(laneW * 1.3, playerDrawH() * 1.68 * SPR.ruin.ratio)),
+                     slimeW: Math.round(laneW * 0.95), slimeH: Math.round(laneW * 0.95 / SPR.slime.ratio), hilichurlH: Math.round(Math.max(playerDrawH() * 1.8, Math.min(H * 0.37, laneW * 1.75))),
+                     barrelW: Math.round(laneW * 0.78), ruinH: Math.round(Math.max(laneW * 1.3 / SPR.ruin.ratio, playerDrawH() * 1.68)), ruinW: Math.round(Math.max(laneW * 1.3, playerDrawH() * 1.68 * SPR.ruin.ratio)),
                      specterW: Math.round(laneW * 0.78), boulderD: Math.round(laneW * 0.8) };
           },
           stageDeck: function (lanes, ahead, len) {
@@ -8497,7 +7796,7 @@
                        lanes: lanes.slice(), decorated: true, theme: 0 }];
             entities = []; onDeck = null;
             nextDeckAt = traveled + 100000; nextRowIn = 100000; nextBuffIn = 100000;
-            nextBoulderIn = 100000; nextPrimoIn = 100000; formationPlan = null;
+            nextBoulderIn = 100000; nextPrimoIn = 100000;
           },
           stageEntities: function (list) {
             entities = list.map(function (o) {
@@ -8507,7 +7806,7 @@
             });
             nextRowIn = 100000; nextBuffIn = 100000;
             nextBoulderIn = 100000; nextPrimoIn = 100000;
-            nextDeckAt = traveled + 100000; formationPlan = null;
+            nextDeckAt = traveled + 100000;
           },
           setPlayer: function (o) {
             if (o.lane != null) { player.lane = o.lane; player.laneF = o.lane; laneV = 0; }
@@ -8561,7 +7860,12 @@
           vanishStats: function () { return { recycled: vanishStats.recycled,
             recycledOnScreen: vanishStats.recycledOnScreen, lastRecycleZ: vanishStats.lastRecycleZ }; },
           cam: function () { return { camK: camK, camTo: camTo, scale0: camScale0(),
-                                      playerH: playerScreenH(), horizonY: horizonY }; }
+                                      playerH: playerScreenH(), horizonY: horizonY }; },
+          setShield: function (v) { setShield(!!v); },
+          /* C1-PARTICLES BEGIN */
+          c1Info: function () { return { count: c1Parts.length, cap: c1Cap(), tier: c1Tier() }; },
+          /* C1-PARTICLES END */
+          selfCheck: function (rows) { return generationSelfCheck(rows || 2000); }
         };
       })();
     </script>
